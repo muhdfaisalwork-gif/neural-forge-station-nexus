@@ -1,0 +1,35 @@
+# Game Design Document — Neural Forge: Station Nexus
+
+**License:** MIT | **Platforms:** Windows, macOS, Linux (host PC) + Android, iOS, iPadOS (LAN browser) | **Engine:** React 19 + Vite + PixiJS v8 + lazy Three.js + React Flow + SQLite WASM (`sql.js`) + QuickJS-WASM + Node.js (`node:sqlite` + Fastify)
+
+## 1. Player Promise
+
+You are the Principal AI Systems Architect aboard **Station Nexus**. Diagnose stalling memory tiers, stabilize exploding gradients, isolate multi-tenant SQL leaks, tune Transformer KV caches, wire cycle-free agent DAGs, and survive red-team CTF drills — all in tactile, touch-friendly engineering simulations hosted exclusively on your own PC over Wi-Fi.
+
+## 2. Core Loop
+
+- **Inner Loop (2–10 min per contract):** Open a bay from the 2.5D Orbital Station Hub → manipulate tactile controls or real SQL/JS sandboxes → run deterministic F2P/P2P/Security/Perf checks → receive layered audio/visual feedback (harmonic chord, trauma shake, hit-stop, particle burst) → inspect **3-axis Pareto histograms** comparing your solution to engineering targets.
+- **Outer Loop (Multi-Session):** Cleared contracts unlock reusable black-box modules on the **Abstraction Ladder**. Between sessions, **`ts-fsrs` On-Call Pager Alerts** schedule 3-minute spaced-repetition incident checks persisted in the host PC's SQLite WAL database.
+
+## 3. Campaign Index (6 Worlds · 19 Contracts · Parts 1–21)
+
+| World | Code | Focus | Contracts | Sandbox / Viewport | Status |
+|---|---|---|---|---|---|
+| Silicon, Math & Data Forge | `W1` | Parts 1, 2, 3, 5, 6 | `1.1–1.4` (Boss: RM SOL CRM Tenant Leak) | TS + `sql.js` SQLite WASM | implemented |
+| Classical ML & Neural Mechanics | `W2` | Parts 4, 7, 8 | `2.1–2.3` (Boss: 200K Hot-Path Redactor) | Deterministic TS | implemented |
+| Transformer & Inference Physics | `W3` | Parts 9, 10, 19 | `3.1–3.3` (Boss: Roofline KV-Cache) | TS + lazy Three.js 3D Explorer | implemented |
+| Hybrid RAG & Document Intel | `W4` | Parts 11, 19.3 | `4.1–4.3` (Boss: Zero-Hallucination Audit) | Deterministic TS | implemented |
+| Multi-Agent Protocols & Voice | `W5` | Parts 12, 14–16, 21 | `5.1–5.3` (Bosses: Shadow Flow DAG + QuickJS Escape) | `@xyflow/react` + `quickjs-emscripten` | implemented |
+| Red-Team CTF, RL & Unit Econ | `W6` | Parts 13, 17, 18, 20 | `6.1–6.3` (Boss: AI SaaS Unit Economics) | Deterministic TS | implemented |
+
+## 4. Aesthetic, Audio & Accessibility
+
+- **Visual Direction ("Industrial Orbital Blueprint"):** Matte slate-graphite (`#10141B`), anodized panels (`#171D27`), warm phosphor amber (`#F2A65A`), signal teal (`#3CC7B5`), alert vermilion (`#E85D4A`), ivory ink (`#EAE4D7`), self-hosted Space Grotesk & JetBrains Mono fonts (OFL-1.1).
+- **Audio:** Procedural Web Audio API synthesizer with Master / SFX / Ambience buses, per-World filtered drone, Mute button, and iOS Safari unlock (`touchend`, `navigator.audioSession = 'playback'`, `'interrupted'` resume).
+- **Accessibility & Beginner UX:** Default **Guided Mode** (skippable 3-step Welcome Tour, Hub Start-Here banner, 60-second Concept Primers with everyday analogies, tappable 40+ term Plain-English Glossary chips, 1-line slider tips, Study Coach starter questions, and post-clear Real-World Takeaways) plus 1-click **Pro / Architect Mode**. Includes mobile `1. Learn Concept | 2. Practice Lab` switcher, ≥44px touch targets, safe-area insets (`env(safe-area-inset-*)`), keyboard shortcuts `1–6` on Hub, `Reduced Motion`, `Disable Screen Shake` (WCAG 2.3.1), and `Lite Verifier Mode` for older phones.
+
+## 5. LAN-Only Hosting & Security Rules
+
+- Host PC binds `0.0.0.0:3000` (configurable `--port`, optional `--pin`, optional `--https-cert`/`--https-key`).
+- Mobile/tablet clients poll `/api/health` every 3 s and display **Host PC Server Offline** immediately when the PC server exits.
+- Zero raw server-side `exec()`/`eval()`; zero `crypto.subtle`, Service Worker, WebGPU, or `SharedArrayBuffer` dependencies over plain HTTP LAN.

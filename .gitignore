@@ -1,0 +1,29 @@
+# Dependencies & build output
+node_modules/
+dist/
+*.tsbuildinfo
+
+# Local database & runtime state
+/data/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# Optional self-hosted Pyodide vendor bundle (fetched via scripts/fetch-pyodide.mjs)
+client/public/vendor/pyodide/
+
+# Test & debug artifacts
+output/
+playwright-report/
+test-results/
+
+# Local env & certs
+.env
+.env.local
+*.pem
+*.key
+*.crt
+
+# OS clutter
+.DS_Store
+Thumbs.db

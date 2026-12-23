@@ -1,0 +1,164 @@
+import { test, expect, type Page } from '@playwright/test';
+
+async function dismissWelcomeIfOpen(page: Page) {
+  const modal = page.getByTestId('welcome-guide-modal');
+  if (await modal.isVisible().catch(() => false)) {
+    await page.getByTestId('welcome-explore-btn').click();
+    await expect(modal).toBeHidden();
+  }
+}
+
+async function ensurePracticeTab(page: Page) {
+  const tab = page.getByTestId('mobile-stage-practice');
+  if (await tab.isVisible().catch(() => false)) {
+    await tab.click();
+  }
+}
+
+test.describe('Neural Forge: Station Nexus — Full E2E Flow', () => {
+  test('Welcome Guide, Hub Start-Here, QR modal, Glossary, settings & audio', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+
+    await page.goto('/');
+    await expect(page.getByText('Welcome back')).toBeVisible();
+    await dismissWelcomeIfOpen(page);
+
+    await expect(page.getByTestId('start-here-card')).toBeVisible();
+    await expect(page.getByTestId('world-card-1')).toBeVisible();
+    await expect(page.getByTestId('world-card-6')).toBeVisible();
+
+    // Check zero horizontal overflow on current viewport (desktop, tablet, mobile)
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(overflow).toBe(false);
+
+    // Open QR Connect Mobile modal
+    await page.getByTestId('connect-mobile-btn').click();
+    await expect(page.getByTestId('connect-device-modal')).toBeVisible();
+    await expect(page.getByAltText('LAN QR Code')).toBeVisible();
+    await page.getByLabel('Close modal').click();
+
+    // Toggle audio mute
+    await page.getByTestId('audio-mute-btn').click();
+    await expect(page.getByLabel('Unmute audio')).toBeVisible();
+    await page.getByTestId('audio-mute-btn').click();
+
+    // Re-open Quick Start Guide via ? Guide button
+    await page.getByTestId('guide-btn').click();
+    await expect(page.getByTestId('welcome-guide-modal')).toBeVisible();
+    await page.getByTestId('welcome-explore-btn').click();
+
+    // Open settings drawer
+    await page.getByTestId('settings-btn').click();
+    await expect(page.getByTestId('settings-drawer')).toBeVisible();
+    await page.getByLabel('Close settings').click();
+
+    // Library -> Plain-English Glossary search
+    const desktopNav = page.getByTestId('nav-codex');
+    if (await desktopNav.isVisible().catch(() => false)) {
+      await desktopNav.click();
+    } else {
+      await page.getByTestId('mobile-nav-codex').click();
+    }
+    await expect(page.getByTestId('glossary-view')).toBeVisible();
+    await page.getByTestId('glossary-search').fill('KV Cache');
+    await expect(page.getByText('KV Cache (Key-Value Cache)')).toBeVisible();
+
+    expect(errors).toEqual([]);
+  });
+
+  test('Mission 1.1 Concept Primer, Glossary Chip, solve, Takeaway & SQLite persistence', async ({ page }) => {
+    await page.goto('/');
+    await dismissWelcomeIfOpen(page);
+
+    await page.getByTestId('world-card-1').click();
+    await expect(page.getByTestId('world-view-1')).toBeVisible();
+
+    await page.getByTestId('mission-card-1.1').click();
+    await expect(page.getByTestId('mission-view-1.1')).toBeVisible();
+
+    // Tap a plain-English glossary chip
+    await expect(page.getByTestId('concept-primer')).toBeVisible();
+    await page.getByTestId('glossary-chip-sram').click();
+    await expect(page.getByTestId('glossary-chip-card')).toContainText('desk');
+
+    // Switch to Practice Lab on mobile viewports
+    await ensurePracticeTab(page);
+
+    // Solve Memory Hierarchy Profiler
+    const lab = page.getByTestId('practice-lab-card');
+    await lab.getByRole('button', { name: /SRAM \/ L1-L2/i }).nth(0).click();
+    await lab.getByRole('button', { name: /RAM \/ VRAM/i }).nth(1).click();
+    await lab.getByRole('button', { name: /NVMe SSD/i }).nth(2).click();
+    await lab.getByRole('button', { name: /Object Store/i }).nth(3).click();
+
+    await page.getByRole('button', { name: /Run Memory Allocation Benchmark/i }).click();
+    await expect(page.getByTestId('mission-result-card')).toContainText('Contract Cleared!');
+    await expect(page.getByTestId('real-world-takeaway')).toBeVisible();
+    await expect(page.getByTestId('pareto-chart')).toContainText('Beat Target');
+
+    // Reload page and confirm persistence from host SQLite DB
+    await page.reload();
+    await dismissWelcomeIfOpen(page);
+    await page.getByTestId('world-card-1').click();
+    await expect(page.getByTestId('mission-card-1.1')).toContainText('/100');
+  });
+
+  test('World 1.4 SQLite WASM boss shows Advance to World 2 + World 5.3 QuickJS-WASM boss', async ({ page }) => {
+    await page.goto('/');
+    await dismissWelcomeIfOpen(page);
+    await page.getByTestId('world-card-1').click();
+    await page.getByTestId('mission-card-1.4').click();
+    await ensurePracticeTab(page);
+    await page.getByRole('button', { name: /Load Fix Template/i }).click();
+    await page.getByRole('button', { name: /Execute & Audit Tenant Isolation/i }).click();
+    await expect(page.getByTestId('mission-result-card')).toContainText('Contract Cleared!', { timeout: 15000 });
+    await expect(page.getByTestId('advance-next-world-btn')).toBeVisible();
+
+    await page.goto('/');
+    await dismissWelcomeIfOpen(page);
+    await page.getByTestId('world-card-5').click();
+    await page.getByTestId('mission-card-5.3').click();
+    await ensurePracticeTab(page);
+    await page.getByRole('button', { name: /QuickJS-WASM VM/i }).click();
+    await page.getByLabel(/Enable Strict AST Allowlist/i).check();
+    await page.getByRole('button', { name: /Run Escape & Benign Suite/i }).click();
+    await expect(page.getByTestId('mission-result-card')).toContainText('Contract Cleared!', { timeout: 15000 });
+  });
+
+  test('World 3.2 Attention Matrix + World 5.1 React Flow DAG render cleanly', async ({ page }) => {
+    await page.goto('/');
+    await dismissWelcomeIfOpen(page);
+    await page.getByTestId('world-card-3').click();
+    await page.getByTestId('mission-card-3.2').click();
+    await ensurePracticeTab(page);
+    await page.getByRole('button', { name: /Open 3D Transformer Explorer/i }).click();
+    await expect(page.getByText(/3D Attention Tower View/i)).toBeVisible({ timeout: 10000 });
+
+    await page.goto('/');
+    await dismissWelcomeIfOpen(page);
+    await page.getByTestId('world-card-5').click();
+    await page.getByTestId('mission-card-5.1').click();
+    await ensurePracticeTab(page);
+    await expect(page.getByText('Shadow Flow DAG (React Flow)')).toBeVisible();
+  });
+
+  test('Simulated host PC server offline shows clear offline overlay and recovers', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.getByText('Welcome back')).toBeVisible();
+    await dismissWelcomeIfOpen(page);
+
+    // Intercept /api/health to simulate PC server stopping
+    await page.route('**/api/health', (route) => route.abort('connectionrefused'));
+    await expect(page.getByTestId('host-offline-overlay')).toBeVisible({ timeout: 8000 });
+    await expect(page.getByText('Host PC Server Offline')).toBeVisible();
+
+    // Restore server response and retry
+    await page.unroute('**/api/health');
+    await page.getByRole('button', { name: /Retry Connection/i }).click();
+    await expect(page.getByTestId('host-offline-overlay')).toBeHidden({ timeout: 8000 });
+  });
+});

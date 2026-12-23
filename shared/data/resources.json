@@ -1,0 +1,1463 @@
+{
+  "schemaVersion": 1,
+  "sanitizedAt": "2026-12-23",
+  "stats": {
+    "totalCurated": 180,
+    "tokensStripped": 4,
+    "rowsExcluded": 9,
+    "sourceSheets": [
+      "13. Education & Learn",
+      "GitHub - Desktop & Creative App",
+      "GitHub - Learning & Books",
+      "GitHub - Local LLMs & Models",
+      "GitHub - Media, Video & 3D",
+      "GitHub - Research & Data",
+      "GitHub - Security & Research Le",
+      "GitHub - Web & Dev Tools",
+      "MIT - Research Sources",
+      "Research Papers (arXiv & Web)"
+    ]
+  },
+  "items": [
+    {
+      "id": "res-001",
+      "title": "0sec-labs/0security",
+      "url": "https://github.com/0sec-labs/0security",
+      "category": "AI Security & Red-Teaming",
+      "description": "Open-source persistent AI security agents that find and fix security risks across any stack and model. Quick start: curl installer from the README. Last commit Dec 4 2026.",
+      "license": "Apache 2.0 (LICENSE-APACHE)"
+    },
+    {
+      "id": "res-002",
+      "title": "elementalsouls/Claude-BugHunter",
+      "url": "https://github.com/elementalsouls/Claude-BugHunter",
+      "category": "AI Security & Red-Teaming",
+      "description": "Claude skill bundle for bug hunting and red-team work: 85 skills, 16 slash commands, and vulnerability patterns across 24 classes. README limits use to assets you own or have written authorization to ",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-003",
+      "title": "promptfoo/promptfoo",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "category": "AI Security & Red-Teaming",
+      "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line ",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-004",
+      "title": "uttambodara/TryHackMeRoadmap",
+      "url": "https://github.com/uttambodara/TryHackMeRoadmap.git",
+      "category": "AI Security & Red-Teaming",
+      "description": "List of 350+ free TryHackMe rooms organized by skill level (beginner to advanced).",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-005",
+      "title": "godotengine/godot",
+      "url": "https://github.com/godotengine/godot",
+      "category": "Creative & Game Dev Apps",
+      "description": "2D and 3D game engine with one interface for exporting to Linux, macOS, Windows, Android, iOS, the web and consoles. Get the editor from godotengine.org rather than building from source. Last commit N",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-006",
+      "title": "jrouwe/JoltPhysics",
+      "url": "https://github.com/jrouwe/JoltPhysics",
+      "category": "Creative & Game Dev Apps",
+      "description": "Multi-core rigid body physics and collision detection library for games and VR. README says it is used in Horizon Forbidden West and Death Stranding 2. C++ library; see the README for build steps. Las",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-007",
+      "title": "KDE/krita",
+      "url": "https://github.com/KDE/krita",
+      "category": "Creative & Game Dev Apps",
+      "description": "Krita: open-source digital painting and illustration app. Install from krita.org or build from source.",
+      "license": "Yes (GPL-3.0)"
+    },
+    {
+      "id": "res-008",
+      "title": "LibreSprite/LibreSprite",
+      "url": "https://github.com/LibreSprite/LibreSprite",
+      "category": "Creative & Game Dev Apps",
+      "description": "LibreSprite: free and open-source program for creating and animating sprites (a fork of Aseprite). Install per README or the releases page.",
+      "license": "Yes (GPL-2.0)"
+    },
+    {
+      "id": "res-009",
+      "title": "recastnavigation/recastnavigation",
+      "url": "https://github.com/recastnavigation/recastnavigation",
+      "category": "Creative & Game Dev Apps",
+      "description": "Navmesh generation and navigation library for games. README says it has no dependencies and needs only a C++98 compiler; it is used for AI navigation in Unity, Unreal and Godot. Last commit Feb 27 202",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-010",
+      "title": "seanpm2001/WacOS",
+      "url": "https://github.com/seanpm2001/WacOS",
+      "category": "Creative & Game Dev Apps",
+      "description": "Linux distribution that imitates macOS, iOS and other Apple systems in an open, customizable form. README describes the project; no install steps were run. Last commit Jul 14 2025 (older than the renz",
+      "license": "GPL text found; file name unusual, check"
+    },
+    {
+      "id": "res-011",
+      "title": "TokisanGames/Terrain3D",
+      "url": "https://github.com/TokisanGames/Terrain3D",
+      "category": "Creative & Game Dev Apps",
+      "description": "Editable terrain system for Godot 4, written in C++ as a GDExtension addon. Supports sculpting, texture painting, foliage instancing and heightmap import from tools such as Gaea and World Machine. Las",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-012",
+      "title": "wireshark/wireshark",
+      "url": "https://github.com/wireshark/wireshark",
+      "category": "Creative & Game Dev Apps",
+      "description": "Read-only mirror of Wireshark's Git repository at https://gitlab.com/wireshark/wireshark. You're welcome to submit pull requests there.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-013",
+      "title": "alchaincyf/huashu-art-motion",
+      "url": "https://github.com/alchaincyf/huashu-art-motion",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "艺术动画skill：35种艺术风格、9种解说语法，用代码让画动起来。",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-014",
+      "title": "alisadiq-ai/favstash-ai-video-editing-skills",
+      "url": "https://github.com/alisadiq-ai/favstash-ai-video-editing-skills",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Create Instagram Reels, TikToks and YouTube Shorts with adaptive AI editing, captions and motion graphics. Connect FavStash for planning, publishing and analytics.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-015",
+      "title": "anil-matcha/open-generative-ai",
+      "url": "https://github.com/anil-matcha/open-generative-ai",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Unrestricted Open-source alternative to AI video platforms — Free AI image & video generation studio with 600+ models (Flux, Midjourney, Kling, Sora, Veo). No content filters. Self-hosted, MIT license",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-016",
+      "title": "athevon/genjutsu",
+      "url": "https://github.com/athevon/genjutsu",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Creative coding skills for Claude Code, claude.ai and Cowork. Motion, micro-interactions and design systems across Web (GSAP, Motion, Three.js, CSS), Android (Jetpack Compose) and Apple (SwiftUI). Pro",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-017",
+      "title": "bangtutorial/bang-motion",
+      "url": "https://github.com/bangtutorial/bang-motion",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Agent skill for browser motion graphics — openers, promos, bumpers, kinetic typography, and five explainer styles that move like video, not slides. Single index.html output. Works with Claude Code, Co",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-018",
+      "title": "Barty-Bart/motion-graphics",
+      "url": "https://github.com/Barty-Bart/motion-graphics",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Motion-graphics skills for Claude Code and Codex.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-019",
+      "title": "charlie947/motion-graphics-skills",
+      "url": "https://github.com/charlie947/motion-graphics-skills",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "13 Claude Code skills for launch-grade motion graphics. Every frame is code. No After Effects, no video generator.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-020",
+      "title": "echris6/motion-video-kit",
+      "url": "https://github.com/echris6/motion-video-kit",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Claude Code skill kit for premium AI-assisted business videos: independent critic loop, motion principles from 28 launch films, quality bar, sound design, business offers, Three.js patterns, scripts",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-021",
+      "title": "freemocap/freemocap",
+      "url": "https://github.com/freemocap/freemocap",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Free Motion Capture for Everyone 💀✨",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-022",
+      "title": "gamedev-skills/awesome-gamedev-agent-skills",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "77 game-dev skills for AI coding agents — Godot, Unity, Unreal, Phaser, PixiJS, three.js, Bevy, pygame, LÖVE, Roblox. Portable SKILL.md Agent Skills (the format Anthropic launched as Claude Skills), w",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-023",
+      "title": "getopenscreen/openscreen",
+      "url": "https://github.com/getopenscreen/openscreen",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Screen recording and demo video editor, continued from siddharthvaddem/openscreen (archived after v1.5.0, same MIT license). Install the demo skill with npx skills add getopenscreen/openscreen --skill",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-024",
+      "title": "gokayfem/glsl-studies",
+      "url": "https://github.com/gokayfem/glsl-studies",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "653 procedural graphics studies plus 347 shader skill showcases (GLSL ES 3.00 / WebGL2), organized into collections like gears, fur and terrain.",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-025",
+      "title": "goldfire/howler.js",
+      "url": "https://github.com/goldfire/howler.js",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Javascript audio library for the modern web.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-026",
+      "title": "haidrrrry/claude-remotion-skill",
+      "url": "https://github.com/haidrrrry/claude-remotion-skill",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Open-source Claude agent skill that teaches Claude Code, Claude Desktop & Claude AI to create and edit professional motion graphics videos with Remotion. AI video editing, B-roll, captions, sound desi",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-027",
+      "title": "HUANGCHIHHUNGLeo/claude-real-video",
+      "url": "https://github.com/HUANGCHIHHUNGLeo/claude-real-video",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Lets Claude watch video: turns a video into frames plus a timestamped transcript (crv tool). Last commit Dec 4 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-028",
+      "title": "huggingface/transformers",
+      "url": "https://github.com/huggingface/transformers",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-029",
+      "title": "iart-ai/motion-skills",
+      "url": "https://github.com/iart-ai/motion-skills",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "56 open-source skills that teach your AI coding agent to make motion graphics, animation & video — kinetic typography, data-viz, explainers, TikTok/Reels, WebGL, Manim. 19 installable packs. By iart.a",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-030",
+      "title": "JamesDimachkie/make-the-film",
+      "url": "https://github.com/JamesDimachkie/make-the-film",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "57-line Agent Skill that lets coding agents make short films and motion pieces from scratch (custom renderers, synthesized audio, no video frameworks or templates).",
+      "license": "Yes (Apache-2.0)"
+    },
+    {
+      "id": "res-031",
+      "title": "JimLiu/open-artifact",
+      "url": "https://github.com/JimLiu/open-artifact",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Open, agent- and model-agnostic artifacts, all saved locally as plain files — edit, comment on, and export slides, UI designs, design systems, whiteboards, sheets, dashboards, docs, and motion.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-032",
+      "title": "Leonxlnx/cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Cinematic launch films and motion design from code, directed by your coding agent.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-033",
+      "title": "LPengYang/MotionClone",
+      "url": "https://github.com/LPengYang/MotionClone",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "[ICLR 2025] Official implementation of MotionClone: Training-Free Motion Cloning for Controllable Video Generation",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-034",
+      "title": "Moh4696/cinematic-skill",
+      "url": "https://github.com/Moh4696/cinematic-skill",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Agent skill for short documentaries: writes the script, records a voice, finds public-domain photos with licenses and builds one camera move over a designed world. Last commit Nov 9 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-035",
+      "title": "motion-canvas/motion-canvas",
+      "url": "https://github.com/motion-canvas/motion-canvas",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Visualize Your Ideas With Code",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-036",
+      "title": "motiondivision/motion",
+      "url": "https://github.com/motiondivision/motion",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "A modern animation library for React and JavaScript",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-037",
+      "title": "mrdoob/three.js",
+      "url": "https://github.com/mrdoob/three.js",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "JavaScript 3D Library.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-038",
+      "title": "mromidev/claude-animated-shorts",
+      "url": "https://github.com/mromidev/claude-animated-shorts",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Free Claude skill: viral animated story shorts (2D characters in a 3D world) with three.js + Remotion",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-039",
+      "title": "mutonby/openshorts",
+      "url": "https://github.com/mutonby/openshorts",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Open source AI clip generator: turns long videos into viral 9:16 shorts with AI moment detection, face tracking, subtitles and dubbing. Self-host free with Docker (MIT), or use the cloud with GPU spee",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-040",
+      "title": "Neel-Karkhanis/Choreo-App",
+      "url": "https://github.com/Neel-Karkhanis/Choreo-App",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Tool for learning choreography: import a song or dance video, tap out the beat grid, slow it down, loop a phrase and isolate an instrument. Last commit Aug 31 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-041",
+      "title": "penpot/penpot",
+      "url": "https://github.com/penpot/penpot",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Penpot: The open-source design platform for Product teams that need scalable collaboration. · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-042",
+      "title": "pixijs/pixijs",
+      "url": "https://github.com/pixijs/pixijs",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "PixiJS: fast 2D WebGL renderer for the web. Install: npm install pixi.js.",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-043",
+      "title": "remotion-dev/remotion",
+      "url": "https://github.com/remotion-dev/remotion",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "🎥 Make videos programmatically with React",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-044",
+      "title": "remotion-dev/skills",
+      "url": "https://github.com/remotion-dev/skills",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Agent Skills",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-045",
+      "title": "resemble-ai/chatterbox",
+      "url": "https://github.com/resemble-ai/chatterbox",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Chatterbox TTS, a multilingual text-to-speech model. README says it was retired in August 2026: no support, no updates, public archive only. Install: see README. Last commit Nov 4 2026.",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-046",
+      "title": "sergebulaev/youtube-skills",
+      "url": "https://github.com/sergebulaev/youtube-skills",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "YouTube and YouTube Shorts marketing skills for Claude Code and Codex: high-CTR titles, SEO descriptions, retention hooks, thumbnails, and a content plan. Publish via Publora. MIT. Content engineering",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-047",
+      "title": "showheyohtaki/motion-prompt",
+      "url": "https://github.com/showheyohtaki/motion-prompt",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Library of names for things you ask an AI to make (motion graphics, camera moves): 11 sets, 24 names each, 264 total, each with a moving sample and example prompt. Gallery at showheyohtaki.github.io/m",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-048",
+      "title": "SYSTRAN/faster-whisper",
+      "url": "https://github.com/SYSTRAN/faster-whisper",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Speech-to-text using Whisper reimplemented on CTranslate2. README claims up to 4x faster than openai/whisper at the same accuracy, using less memory; 8-bit quantization on CPU and GPU. Install: pip in",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-049",
+      "title": "Tejashmakwana/motionmaxxing",
+      "url": "https://github.com/Tejashmakwana/motionmaxxing",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Looksmaxxing for motion graphics. An agent skill that turns AI slop videos into films that look made by a motion designer.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-050",
+      "title": "theatre-js/theatre",
+      "url": "https://github.com/theatre-js/theatre",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Motion design editor for the web",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-051",
+      "title": "Vincentwei1021/anything2explainer",
+      "url": "https://github.com/Vincentwei1021/anything2explainer",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Topic in, narrated explainer video out. A Claude Code / Codex skill that turns any topic into a black-canvas motion-graphics explainer video with TTS voiceover, subtitles and a chapter progress bar. C",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-052",
+      "title": "Vincentwei1021/mg-styles-15",
+      "url": "https://github.com/Vincentwei1021/mg-styles-15",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "15 motion design styles, each made by Claude Opus 5.5 writing code from one prompt: watch the films, copy the prompts, read the full source.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-053",
+      "title": "Vincentwei1021/video-shotcraft",
+      "url": "https://github.com/Vincentwei1021/video-shotcraft",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "AI video skill for Claude Code & Codex — cinematic, editable product promos with Remotion: 124 shot recipe cards, 150 motion previews, beat sync, sound design, Motion Workbench & JianYing (CapCut CN) ",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-054",
+      "title": "Vincentwei1021/video-talkcraft",
+      "url": "https://github.com/Vincentwei1021/video-talkcraft",
+      "category": "Graphics, Audio & 3D Engines",
+      "description": "Agent skill that turns Claude Code / Codex into a motion-design studio for voiceover-driven explainer videos — word-level voiceover sync, 109 motion recipe cards, an anti-slideshow camera system, Remo",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-055",
+      "title": "Anthropic Skilljar (anthropic.skilljar.com)",
+      "url": "https://anthropic.skilljar.com/",
+      "category": "Learning & Courses",
+      "description": "Anthropic's self-paced courses on Claude, prompt engineering, the API, MCP and Claude Code, with certificates.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-056",
+      "title": "Anthropic: effective harnesses for long-running agents",
+      "url": "https://www.anthropic.com/research/effective-harnesses-for-long-running-agents",
+      "category": "Learning & Courses",
+      "description": "Anthropic article on how to structure agent harnesses so long-running agents keep working across sessions.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-057",
+      "title": "Claude Academy (academy.claude.com)",
+      "url": "https://academy.claude.com/",
+      "category": "Learning & Courses",
+      "description": "Anthropic's learning site. anthropic.com/learn redirects here. Course content was not reviewed in this pass.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-058",
+      "title": "Claude Academy: AI Fluency Framework Foundations",
+      "url": "https://academy.claude.com/courses/ai-fluency-framework-foundations",
+      "category": "Learning & Courses",
+      "description": "Anthropic course on working well with AI: delegation, description, discernment and responsible use.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-059",
+      "title": "Claude Academy: Claude Code 101",
+      "url": "https://academy.claude.com/courses/claude-code-101",
+      "category": "Learning & Courses",
+      "description": "Anthropic course introducing Claude Code: setup, workflows and best practices.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-060",
+      "title": "Claude Certified Architect (Anthropic Skilljar)",
+      "url": "https://anthropic-partners.skilljar.com/claude-certified-architect-foundations-certification",
+      "category": "Learning & Courses",
+      "description": "Anthropic partners course and certification for designing with Claude. Access is by request.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-061",
+      "title": "Hugging Face",
+      "url": "https://huggingface.co/",
+      "category": "Learning & Courses",
+      "description": "AI models/datasets.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-062",
+      "title": "Hugging Face Learn",
+      "url": "https://huggingface.co/learn",
+      "category": "Learning & Courses",
+      "description": "Hugging Face free courses on transformers, datasets, agents and open-source AI. Hugging Face is a US company.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-063",
+      "title": "Learn Cyber Security | TryHackMe Cyber Training",
+      "url": "https://tryhackme.com/onboarding",
+      "category": "Learning & Courses",
+      "description": "Learn Cyber Security | TryHackMe Cyber Training",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-064",
+      "title": "Meta AI resources (ai.meta.com/resources)",
+      "url": "https://ai.meta.com/resources",
+      "category": "Learning & Courses",
+      "description": "Meta's free resources on Llama, PyTorch and building AI apps with open-source tools.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-065",
+      "title": "MIT 6.S191 Introduction to Deep Learning (2022)",
+      "url": "https://introtodeeplearning.com/2022",
+      "category": "Learning & Courses",
+      "description": "MIT's intro deep learning course: lectures and labs on neural networks, LLMs and deep RL. Course by MIT (not a company). Lectures are free online.",
+      "license": "MIT 6.S191 Introduction to Deep Learning (2022)"
+    },
+    {
+      "id": "res-066",
+      "title": "OpenAI Academy",
+      "url": "https://academy.openai.com/",
+      "category": "Learning & Courses",
+      "description": "OpenAI's free learning hub on using AI tools and building with the API.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-067",
+      "title": "PyTorch tutorials",
+      "url": "https://pytorch.org/tutorials",
+      "category": "Learning & Courses",
+      "description": "PyTorch's free tutorials from the Meta-led open-source project: deep learning, LLMs and deployment.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-068",
+      "title": "Seeing Theory",
+      "url": "https://seeing-theory.brown.edu/",
+      "category": "Learning & Courses",
+      "description": "Statistics viz.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-069",
+      "title": "Seeing Theory",
+      "url": "https://seeing-theory.brown.edu/index.html",
+      "category": "Learning & Courses",
+      "description": "Seeing Theory",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-070",
+      "title": "Stanford CS329A: Self-Improving AI Agents",
+      "url": "https://cs329a.stanford.edu/",
+      "category": "Learning & Courses",
+      "description": "Stanford graduate course on building AI agents that improve themselves: evaluation, tuning and feedback loops.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-071",
+      "title": "TryHackMe",
+      "url": "https://tryhackme.com/",
+      "category": "Learning & Courses",
+      "description": "Cybersecurity training.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-072",
+      "title": "diegosouzapw/OmniRoute",
+      "url": "https://github.com/diegosouzapw/OmniRoute",
+      "category": "Local LLMs & Inference",
+      "description": "Never stop coding. Free MIT AI gateway: one endpoint, 352 providers (150+ free), 1200+ models Kimi, Claude, GPT, Gemini, GLM, DeepSeek, MiniMax. Works with Claude Code, Codex, Cursor, OpenCode, Cline ",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-073",
+      "title": "google-research/timesfm",
+      "url": "https://github.com/google-research/timesfm",
+      "category": "Local LLMs & Inference",
+      "description": "TimesFM (Time Series Foundation Model) is a pretrained time-series foundation model developed by Google Research for time-series forecasting.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-074",
+      "title": "hishamkaram/claude-code-router",
+      "url": "https://github.com/hishamkaram/claude-code-router",
+      "category": "Local LLMs & Inference",
+      "description": "A local gateway that routes Claude Code sessions to OpenAI-compatible and Anthropic-compatible models, with same-session switching and visible compatibility behavior.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-075",
+      "title": "JustVugg/colibri",
+      "url": "https://github.com/JustVugg/colibri",
+      "category": "Local LLMs & Inference",
+      "description": "Runs very large mixture-of-experts open models on a PC you already have: keeps the active experts in RAM and reads the rest from disk. README is in German and English docs. Last commit Dec 3 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-076",
+      "title": "karpathy/autoresearch",
+      "url": "https://github.com/karpathy/autoresearch",
+      "category": "Local LLMs & Inference",
+      "description": "Lets an AI agent modify a small LLM training setup, train for 5 minutes, keep changes that improve results, and repeat overnight.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-077",
+      "title": "karpathy/llm-council",
+      "url": "https://github.com/karpathy/llm-council",
+      "category": "Local LLMs & Inference",
+      "description": "LLM Council works together to answer your hardest questions",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-078",
+      "title": "Lightning-AI/LitServe",
+      "url": "https://github.com/Lightning-AI/LitServe",
+      "category": "Local LLMs & Inference",
+      "description": "Python framework for building custom AI inference servers: custom logic, batching, streaming, multi-GPU, any PyTorch model, plus agents and RAG pipelines. README claims 2x faster than FastAPI (vendor ",
+      "license": "Yes (Apache 2.0)"
+    },
+    {
+      "id": "res-079",
+      "title": "multica-ai/andrej-karpathy-skills",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "category": "Local LLMs & Inference",
+      "description": "A single CLAUDE.md file to improve Claude Code behavior, derived from Andrej Karpathy's observations on LLM coding pitfalls.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-080",
+      "title": "mw00/project-maya",
+      "url": "https://github.com/mw00/project-maya",
+      "category": "Local LLMs & Inference",
+      "description": "Project Maya: runs large open-weights models (GLM-5.3, DeepSeek-V4.1, MiniMax-M3.1, Qwen4 and others) on your own GPUs, splitting weights across GPU, RAM and NVMe SSD, with OpenAI/Anthropic-compatible",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-081",
+      "title": "open-webui/open-webui",
+      "url": "https://github.com/open-webui/open-webui",
+      "category": "Local LLMs & Inference",
+      "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-082",
+      "title": "openai/whisper",
+      "url": "https://github.com/openai/whisper",
+      "category": "Local LLMs & Inference",
+      "description": "Robust Speech Recognition via Large-Scale Weak Supervision · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-083",
+      "title": "peteryxu/Shubham-awesome-llm-apps",
+      "url": "https://github.com/peteryxu/Shubham-awesome-llm-apps",
+      "category": "Local LLMs & Inference",
+      "description": "Collection of awesome LLM apps with RAG using OpenAI, Anthropic, Gemini and opensource models.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-084",
+      "title": "Qengineering/SmolVLM2-500M-NPU",
+      "url": "https://github.com/Qengineering/SmolVLM2-500M-NPU",
+      "category": "Local LLMs & Inference",
+      "description": "Runs the SmolVLM2-500M vision-language model on an NPU for image description. Example output in README. Last commit Jul 25 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-085",
+      "title": "tashfeenahmed/freellmapi",
+      "url": "https://github.com/tashfeenahmed/freellmapi",
+      "category": "Local LLMs & Inference",
+      "description": "7.4 billion tokens per month. 34 free LLM providers. 635 free model endpoints. All behind one /v1 endpoint, plus any custom OpenAI-compatible endpoint. Smart routing, automatic failover, encrypted key",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-086",
+      "title": "XHToken/Spark-X2.6",
+      "url": "https://github.com/XHToken/Spark-X2.6",
+      "category": "Local LLMs & Inference",
+      "description": "Spark-x2.6 open model series. Pushing the Limits of Agentic Capabilities in On-Device Models · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-087",
+      "title": "AI helps study how medical studies share code",
+      "url": "https://news.mit.edu/topic/artificial-intelligence2",
+      "category": "MIT Sources",
+      "description": "LLMs used to examine nearly 4,000 medical studies and code repositories; gaps in reuse info",
+      "license": "https://news.mit.edu/topic/artificial-intelligen"
+    },
+    {
+      "id": "res-088",
+      "title": "Better method for spotting overconfident LLMs",
+      "url": "https://www.eecs.mit.edu/tag/large-language-models",
+      "category": "MIT Sources",
+      "description": "New uncertainty metric meant to flag hallucinations and show when to trust a model's answer.",
+      "license": "https://www.eecs.mit.edu/tag/large-language-mode"
+    },
+    {
+      "id": "res-089",
+      "title": "BoltzGen (protein design model)",
+      "url": "https://cap.csail.mit.edu/taxonomy/term/154?page=4",
+      "category": "MIT Sources",
+      "description": "Announced by MIT PhD student Hannes Stärk; seminar hosted by MIT Jameel Clinic (year not shown in source)",
+      "license": "https://cap.csail.mit.edu/taxonomy/term/154?page"
+    },
+    {
+      "id": "res-090",
+      "title": "DSPy and ColBERT (Omar Khattab, OASYS lab)",
+      "url": "https://cap.csail.mit.edu/engage/spotlights/omar-khattab",
+      "category": "MIT Sources",
+      "description": "DSPy is a framework for building language systems, downloaded over 55 million times. ColBERT, a late-interaction retrieval model, passed 10 million downloads in May 2026 alone.",
+      "license": "https://cap.csail.mit.edu/engage/spotlights/omar"
+    },
+    {
+      "id": "res-091",
+      "title": "Guidance: aligning neural networks to improve performance",
+      "url": "https://cap.csail.mit.edu/taxonomy/term/154?page=1",
+      "category": "MIT Sources",
+      "description": "Brief alignment between neural networks ('guidance') improves performance of architectures",
+      "license": "https://cap.csail.mit.edu/taxonomy/term/154?page"
+    },
+    {
+      "id": "res-092",
+      "title": "MIT CSAIL",
+      "url": "https://www.csail.mit.edu/",
+      "category": "MIT Sources",
+      "description": "Computer Science and AI Lab publications and projects",
+      "license": "MIT CSAIL"
+    },
+    {
+      "id": "res-093",
+      "title": "MIT CSAIL Agentic AI Summit (event)",
+      "url": "https://cap.csail.mit.edu/taxonomy/term/1",
+      "category": "MIT Sources",
+      "description": "Over 1,000 people attended the CSAIL Alliances Agentic AI Summit",
+      "license": "MIT CSAIL Agentic AI Summit (event)"
+    },
+    {
+      "id": "res-094",
+      "title": "MIT DSpace (all of MIT)",
+      "url": "https://dspace.mit.edu/",
+      "category": "MIT Sources",
+      "description": "Institute-wide repository of theses and papers",
+      "license": "MIT DSpace (all of MIT)"
+    },
+    {
+      "id": "res-095",
+      "title": "MIT Media Lab",
+      "url": "https://www.media.mit.edu/",
+      "category": "MIT Sources",
+      "description": "Media Lab research and publications",
+      "license": "MIT Media Lab"
+    },
+    {
+      "id": "res-096",
+      "title": "MIT News: Artificial Intelligence",
+      "url": "https://news.mit.edu/",
+      "category": "MIT Sources",
+      "description": "MIT's AI research news",
+      "license": "MIT News: Artificial Intelligence"
+    },
+    {
+      "id": "res-097",
+      "title": "MIT Research Papers (DSpace collection)",
+      "url": "https://dspace.mit.edu/collections/047bc83c-2b68-47c0-a209-85da11904afc",
+      "category": "MIT Sources",
+      "description": "MIT's official paper collection. Individual papers were NOT enumerated: the page did not load in this pass",
+      "license": "MIT Research Papers (DSpace collection)"
+    },
+    {
+      "id": "res-098",
+      "title": "Neural Jacobian Fields: control any robot from a single camera",
+      "url": "https://news.mit.edu/topic/computer-science-and-artificial-intelligence-laboratory-csail?page=3",
+      "category": "MIT Sources",
+      "description": "Learns robot control from one camera without other sensors",
+      "license": "MIT News CSAIL topic (search result)"
+    },
+    {
+      "id": "res-099",
+      "title": "PhysiOpt: generative AI with physics simulation for real-world objects",
+      "url": "https://www.eecs.mit.edu/tag/computer-science-and-artificial-intelligence-laboratory-csail",
+      "category": "MIT Sources",
+      "description": "Generative AI designs made durable via physics simulation tweaks to 3D blueprints",
+      "license": "MIT EECS (search result)"
+    },
+    {
+      "id": "res-100",
+      "title": "Recursive Language Models (RLM)",
+      "url": "https://bdtechtalks.substack.com/p/how-mits-new-framework-solve-llms",
+      "category": "MIT Sources",
+      "description": "Lets a model handle prompts far longer than its context window by querying the text like a database, instead of loading it all at once. Authors include Alex Zhang, Tim Kraska and Omar Khattab (CSAIL).",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-101",
+      "title": "Research agenda: AI for software development (beyond code generation)",
+      "url": "https://cap.csail.mit.edu/taxonomy/term/1?page=2",
+      "category": "MIT Sources",
+      "description": "MIT CSAIL researchers mapped software-engineering tasks beyond code generation, identified bottlenecks and set research directions",
+      "license": "https://cap.csail.mit.edu/taxonomy/term/1?page=2"
+    },
+    {
+      "id": "res-102",
+      "title": "Research Papers",
+      "url": "https://dspace.mit.edu/collections/047bc83c-2b68-47c0-a209-85da11904afc/search?spc.page=1",
+      "category": "MIT Sources",
+      "description": "Your bookmark",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-103",
+      "title": "SAGE: Self-play Adversarial Games Enhance LLM Reasoning",
+      "url": "https://ide.mit.edu/?p=44045",
+      "category": "MIT Sources",
+      "description": "Improves LLM reasoning through adversarial self-play, without human-curated data. Neil Thompson, Jayson Lynch and others (MIT Sloan and CSAIL).",
+      "license": "https://ide.mit.edu/?p=44045"
+    },
+    {
+      "id": "res-104",
+      "title": "Symmetry-based machine learning: provably efficient method",
+      "url": "https://cap.csail.mit.edu/taxonomy/term/154?page=7",
+      "category": "MIT Sources",
+      "description": "New algorithms for efficient machine learning with symmetric data (computation and data both provably efficient)",
+      "license": "https://cap.csail.mit.edu/taxonomy/term/154?page"
+    },
+    {
+      "id": "res-105",
+      "title": "Alab-NII/chain-of-thought",
+      "url": "https://github.com/Alab-NII/chain-of-thought",
+      "category": "Open-Source Books & Curricula",
+      "description": "Curated list of chain-of-thought papers: original work (Wei et al., NeurIPS 2022), related surveys and classified papers. Last commit Oct 25 2023.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-106",
+      "title": "amitshekhariitbhu/forward-deployed-engineer-roadmap",
+      "url": "https://github.com/amitshekhariitbhu/forward-deployed-engineer-roadmap",
+      "category": "Open-Source Books & Curricula",
+      "description": "Step-by-step roadmap to become a Forward Deployed Engineer in AI, with a blog post for each topic. Read in the browser; no install needed. Last commit Dec 1 2026.",
+      "license": "Yes (Apache 2.0)"
+    },
+    {
+      "id": "res-107",
+      "title": "Asabeneh/30-Days-Of-Python",
+      "url": "https://github.com/Asabeneh/30-Days-Of-Python",
+      "category": "Open-Source Books & Curricula",
+      "description": "30-day Python course with one folder per day (variables, operators, strings, lists, dictionaries, loops, functions and more). Read the day files in order; no install beyond Python. Last commit Sep 30 ",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-108",
+      "title": "ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code",
+      "url": "https://github.com/ashishpatel26/500-AI-Machine-learning-Deep-learning-Computer-vision-NLP-Projects-with-code",
+      "category": "Open-Source Books & Curricula",
+      "description": "List of 500+ AI, ML, deep learning, computer vision and NLP projects with code, organized by domain. Browse the table and open each project's repo. Last commit Aug 1 2025.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-109",
+      "title": "igorsterner/paper-word2vec",
+      "url": "https://github.com/igorsterner/paper-word2vec",
+      "category": "Open-Source Books & Curricula",
+      "description": "Implementation of Levy and Goldberg's paper: neural word embeddings as implicit matrix factorization (word2vec). Read the code against the paper. Last commit Jun 7 2023.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-110",
+      "title": "KalyanM45/AI-Project-Gallery",
+      "url": "https://github.com/KalyanM45/AI-Project-Gallery",
+      "category": "Open-Source Books & Curricula",
+      "description": "Gallery of AI and ML projects in a table: project name, domain, repository and whether it is end-to-end. More projects promised. Last commit Aug 27 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-111",
+      "title": "kingsmen732/AWS-Educate",
+      "url": "https://github.com/kingsmen732/AWS-Educate",
+      "category": "Open-Source Books & Curricula",
+      "description": "Notes from AWS Educate: cloud basics, storage and compute, with a checklist of lessons. Last commit Dec 17 2024.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-112",
+      "title": "manifoldailearning/NVIDIA-Certified-Associate--Generative-AI-LLMs-NCA-GENL",
+      "url": "https://github.com/manifoldailearning/NVIDIA-Certified-Associate--Generative-AI-LLMs-NCA-GENL",
+      "category": "Open-Source Books & Curricula",
+      "description": "Course by Manifold AI Learning to prepare for the NVIDIA-Certified Associate in Generative AI and LLMs (NCA-GENL) exam. Paid course linked in README. Last commit May 9 2024.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-113",
+      "title": "microsoft/AI-For-Beginners",
+      "url": "https://github.com/microsoft/AI-For-Beginners",
+      "category": "Open-Source Books & Curricula",
+      "description": "Beginner AI curriculum: 24 lessons in a 12-week course, with PyTorch and TensorFlow notebooks, labs and quizzes, from symbolic AI to computer vision, NLP and ethics. Setup guide at lessons/0-course-se",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-114",
+      "title": "ossu/computer-science",
+      "url": "https://github.com/ossu/computer-science",
+      "category": "Open-Source Books & Curricula",
+      "description": "🎓 Path to a free self-taught education in Computer Science!",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-115",
+      "title": "paullarionov/claude-certified-architect",
+      "url": "https://github.com/paullarionov/claude-certified-architect",
+      "category": "Open-Source Books & Curricula",
+      "description": "Study materials for the Claude Certified Architect Foundations exam: notes and access steps to the official Skilljar course. Last commit Oct 2 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-116",
+      "title": "shsarv/Machine-Learning-Projects",
+      "url": "https://github.com/shsarv/Machine-Learning-Projects",
+      "category": "Open-Source Books & Curricula",
+      "description": "Collection of ML projects with a live website of deployed apps and GUI apps. Browse the site or clone the repo. Last commit Oct 13 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-117",
+      "title": "tatn/awesome-free-ai-apis",
+      "url": "https://github.com/tatn/awesome-free-ai-apis",
+      "category": "Open-Source Books & Curricula",
+      "description": "Free AI/LLM API list with free-tier rate limits per provider (for example Google AI Studio Gemini limits). README also in Japanese.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-118",
+      "title": "AI's 10X Acceleration in 2027 (AI Native Foundation)",
+      "url": "https://ainativefoundation.org/ais-10x-acceleration-in-2027",
+      "category": "Papers",
+      "description": "Summary of an X article by Elad Gil (posted Dec 17 2026). Says AI capabilities are compounding while institutions move roughly linearly. Forecast, not certainty; cites Stanford AI Index 2026 and Pew R",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-119",
+      "title": "arXiv 2612.29348",
+      "url": "https://arxiv.org/html/2612.29348",
+      "category": "Papers",
+      "description": "NOT READ. The arXiv page was rate-limited and a web search did not find it. Title and authors are unverified.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-120",
+      "title": "Motion Prompting project page",
+      "url": "https://motion-prompting.github.io/",
+      "category": "Papers",
+      "description": "Video generation controlled by motion trajectories (CVPR 2025, Google DeepMind). No code linked.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-121",
+      "title": "OpenAI: instruction following",
+      "url": "https://openai.com/index/instruction-following",
+      "category": "Papers",
+      "description": "OpenAI's page on instruction-following research and evaluation.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-122",
+      "title": "What is Rattle? (ClaudeFolio article)",
+      "url": "https://claudefolio.com/blog/what-is-rattle-anthropic-rust-like-language",
+      "category": "Papers",
+      "description": "Explains Rattle as an open-source, Rust-like language for formally provable programs. Not affiliated with Anthropic; article dated 12/18/2026 by Edward Kwun.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-123",
+      "title": "ptyadana/SQL-Data-Analysis-and-Visualization-Projects",
+      "url": "https://github.com/ptyadana/SQL-Data-Analysis-and-Visualization-Projects",
+      "category": "Research & Data",
+      "description": "Practice projects in SQL (MySQL, PostgreSQL, SQLite), Tableau and PySpark for data analysis and visualization. Last commit Apr 14 2022.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-124",
+      "title": "ranilnideesh/CloudVision-AI",
+      "url": "https://github.com/ranilnideesh/CloudVision-AI",
+      "category": "Research & Data",
+      "description": "UrbanCool AI Pro: geospatial urban heat map that shows causes and cooling options. React, TypeScript, Vite, MapLibre, NASA GIBS and Open-Meteo. Free static MVP that runs locally. Last commit Jun 17 20",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-125",
+      "title": "agentverse-os/AgentVerse-OS",
+      "url": "https://github.com/agentverse-os/AgentVerse-OS",
+      "category": "Web & Dev Tooling",
+      "description": "Personal cloud operating system for a developer and their AI agents: one server, used from any browser or device, with workspaces and agents kept on the server. Last commit Nov 26 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-126",
+      "title": "alexpcosta/opengym",
+      "url": "https://github.com/alexpcosta/opengym",
+      "category": "Web & Dev Tooling",
+      "description": "Fork of DuarteSantos8/openGym that adds an optional AI Coach. Self-hosted gym and body-weight tracker with passkey login and sync across devices. Install: docker compose up. Last commit Aug 1 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-127",
+      "title": "anthropics/rattle",
+      "url": "https://github.com/anthropics/rattle",
+      "category": "Web & Dev Tooling",
+      "description": "Rattle: Anthropic's Rust-like, dependently-typed language aimed at formally verified programs, down to the executable's bytes. Research preview, not maintained and not accepting contributions. Not sec",
+      "license": "Yes (Apache-2.0)"
+    },
+    {
+      "id": "res-128",
+      "title": "DuarteSantos8/openGym",
+      "url": "https://github.com/DuarteSantos8/openGym",
+      "category": "Web & Dev Tooling",
+      "description": "Self-hosted gym and body-weight tracker: plan workouts, log sets, track body weight. Data stays in a folder you control. Install: docker compose up (see docs/SELF_HOSTING.md). Last commit Nov 30 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-129",
+      "title": "experientiallabs/experiential",
+      "url": "https://github.com/experientiallabs/experiential",
+      "category": "Web & Dev Tooling",
+      "description": "Open-source gateway and router for agent workflows: one OpenAI-compatible API for hosted, BYOK and local models, with per-user model access and spend limits. Last commit Dec 5 2026. This is the repo b",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-130",
+      "title": "joshuaknipe/obsidian-templates",
+      "url": "https://github.com/joshuaknipe/obsidian-templates",
+      "category": "Web & Dev Tooling",
+      "description": "Custom journaling templates for Obsidian, with periodic note navigation (daily, weekly, monthly, quarterly, yearly) via Templater. Last commit Apr 15 2025.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-131",
+      "title": "nvdriver/nvdriver",
+      "url": "https://github.com/nvdriver/nvdriver",
+      "category": "Web & Dev Tooling",
+      "description": "Clean-room open-source Rust Linux kernel driver for NVIDIA GPUs, aiming to replace NVIDIA's proprietary kernel driver. Works with unmodified NVIDIA userspace (CUDA, nvidia-smi, PyTorch, llama.cpp). Li",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-132",
+      "title": "OpnForm/OpnForm",
+      "url": "https://github.com/OpnForm/OpnForm",
+      "category": "Web & Dev Tooling",
+      "description": "Open-source form builder. Use the managed cloud service or self-host (Docker images published). Latest commit Nov 25 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-133",
+      "title": "pdfme/pdfme",
+      "url": "https://github.com/pdfme/pdfme",
+      "category": "Web & Dev Tooling",
+      "description": "TypeScript PDF generator with a React-based visual template designer. Templates are saved as JSON and filled in to produce PDFs. Install the library with npm (package @pdfme/generator). Latest commit ",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-134",
+      "title": "pmndrs/react-three-fiber",
+      "url": "https://github.com/pmndrs/react-three-fiber",
+      "category": "Web & Dev Tooling",
+      "description": "🇨🇭 A React renderer for Three.js",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-135",
+      "title": "toeverything/AFFiNE",
+      "url": "https://github.com/toeverything/AFFiNE",
+      "category": "Web & Dev Tooling",
+      "description": "Open-source, local-first workspace for docs, canvas and tables, positioned as an alternative to Notion and Miro. Self-host with Docker (see README). Website: affine.pro. Last commit Dec 3 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-136",
+      "title": "tuan3w/obsidian-template",
+      "url": "https://github.com/tuan3w/obsidian-template",
+      "category": "Web & Dev Tooling",
+      "description": "Obsidian vault template built for Claude Code workflows. Author says it is no longer maintained and that Claude Code now handles most of it. Last commit Mar 21 2026.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-137",
+      "title": "affaan-m/ecc",
+      "url": "https://github.com/affaan-m/ecc",
+      "category": "AI Security & Red-Teaming",
+      "description": "The agent harness performance optimization system. Skills, instincts, memory, security, and research-first development for Claude Code, Codex, Opencode, Cursor and beyond.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-138",
+      "title": "agent-ecosystem/skill-validator",
+      "url": "https://github.com/agent-ecosystem/skill-validator",
+      "category": "AI Security & Red-Teaming",
+      "description": "Validate Skill content against Agent Skill specification, with additional content density and quality checks. · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-139",
+      "title": "aliasrobotics/cai",
+      "url": "https://github.com/aliasrobotics/cai",
+      "category": "AI Security & Red-Teaming",
+      "description": "Cybersecurity AI (CAI), the framework for AI Security",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-140",
+      "title": "Anvil-Code/skill-validator",
+      "url": "https://github.com/Anvil-Code/skill-validator",
+      "category": "AI Security & Red-Teaming",
+      "description": "Audit any Claude Code SKILL.md file. Scored report with critical issues, triggering score, and exact fixes. Free skill-engineering tool by Anvil & Code. · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-141",
+      "title": "Armur-Ai/Pentest-Swarm-AI",
+      "url": "https://github.com/Armur-Ai/Pentest-Swarm-AI",
+      "category": "AI Security & Red-Teaming",
+      "description": "Autonomous penetration testing using a swarm of AI agents. Orchestrates recon, classification, exploitation, and reporting specialists with ReAct reasoning — supports bug bounty, continuous monitoring",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-142",
+      "title": "asgeirtj/system_prompts_leaks",
+      "url": "https://github.com/asgeirtj/system_prompts_leaks/tree/main",
+      "category": "AI Security & Red-Teaming",
+      "description": "Extracted system prompts from ChatGPT (GPT-5.4, GPT-5.3, Codex), Claude (Opus 4.6, Sonnet 4.6, Claude Code), Gemini (3.1 Pro, 3 Flash, CLI), Grok (4.2, 4), Perplexity, and more. Updated regularly. · G",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-143",
+      "title": "awarexone/Agentic-Bug-Hunter",
+      "url": "https://github.com/awarexone/Agentic-Bug-Hunter",
+      "category": "AI Security & Red-Teaming",
+      "description": "AI-powered bug bounty recon and vulnerability discovery in the terminal. Install: git clone the repo, then ./install.sh --agent standalone. The README includes an Ollama install step for standalone mo",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-144",
+      "title": "cloudflare/security-audit-skill",
+      "url": "https://github.com/cloudflare/security-audit-skill",
+      "category": "AI Security & Red-Teaming",
+      "description": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-145",
+      "title": "dry5kulll/OverTheWire",
+      "url": "https://github.com/dry5kulll/OverTheWire.git",
+      "category": "AI Security & Red-Teaming",
+      "description": "Notes and guides for OverTheWire wargames (Bandit, Leviathan, Natas, Krypton), with suggested play order.",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-146",
+      "title": "elder-plinius/CL4R1T4S",
+      "url": "https://github.com/elder-plinius/CL4R1T4S",
+      "category": "AI Security & Red-Teaming",
+      "description": "LEAKED SYSTEM PROMPTS FOR CHATGPT, CLAUDE, GEMINI, GROK, PERPLEXITY, CURSOR, LOVABLE, REPLIT, AND MORE! - AI SYSTEMS TRANSPARENCY FOR ALL! 👐",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-147",
+      "title": "elder-plinius/G0DM0D3",
+      "url": "https://github.com/elder-plinius/G0DM0D3",
+      "category": "AI Security & Red-Teaming",
+      "description": "LIBERATED AI CHAT · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-148",
+      "title": "GH05TCREW/pentestagent",
+      "url": "https://github.com/GH05TCREW/pentestagent",
+      "category": "AI Security & Red-Teaming",
+      "description": "PentestAgent is an AI agent framework for black-box security testing, supporting bug bounty, red-team, and penetration testing workflows.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-149",
+      "title": "google/rune",
+      "url": "https://github.com/google/rune",
+      "category": "AI Security & Red-Teaming",
+      "description": "Rune is a programming language developed to test ideas for improving security and efficiency.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-150",
+      "title": "interplains/zero-breach",
+      "url": "https://github.com/interplains/zero-breach",
+      "category": "AI Security & Red-Teaming",
+      "description": "Zero Breach — local, read-only scanner that checks a computer for indicators of the AdFection / Candiru ad-delivered spyware campaign. No network, no admin, no dependencies.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-151",
+      "title": "k7cfo/remove-your-data",
+      "url": "https://github.com/k7cfo/remove-your-data",
+      "category": "AI Security & Red-Teaming",
+      "description": "Agent skill that removes a person's listings from people-search sites and data brokers without a paid deletion service. It files first-party opt-outs and chases stale requests. README says it has no t",
+      "license": "Yes (Apache 2.0)"
+    },
+    {
+      "id": "res-152",
+      "title": "khendzel/skills-janitor",
+      "url": "https://github.com/khendzel/skills-janitor",
+      "category": "AI Security & Red-Teaming",
+      "description": "Tinder for your Claude Code skills, subagents and MCP servers. Swipe away what wastes context, scan for prompt injection, get honest token costs. Fixes what it finds and actually deletes. Zero depende",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-153",
+      "title": "moutons/skills-validator",
+      "url": "https://github.com/moutons/skills-validator",
+      "category": "AI Security & Red-Teaming",
+      "description": "This tool validates agent skills according to the Agent Skills specification, informed by the OpenCode and Claude Code implementations. · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-154",
+      "title": "NVIDIA/SkillEvaluator",
+      "url": "https://github.com/NVIDIA/SkillEvaluator",
+      "category": "AI Security & Red-Teaming",
+      "description": "Multi-tier framework for evaluating AI agent skills with quality gates, semantic overlap detection, synthetic evaluation dataset generation, and live agent evaluation that measures how skills affect a",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-155",
+      "title": "NVIDIA/SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "category": "AI Security & Red-Teaming",
+      "description": "Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex, and MCP skills befo",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-156",
+      "title": "perplexityai/bumblebee",
+      "url": "https://github.com/perplexityai/bumblebee",
+      "category": "AI Security & Red-Teaming",
+      "description": "Read-only inventory tool that finds packages, extensions and dev tools on macOS/Linux machines that match a supply-chain advisory.",
+      "license": "Yes (Apache-2.0)"
+    },
+    {
+      "id": "res-157",
+      "title": "seranking/seo-skills",
+      "url": "https://github.com/seranking/seo-skills",
+      "category": "AI Security & Red-Teaming",
+      "description": "Claude SEO Skills — production Claude Agent Skills for the SE Ranking MCP server. Content briefs, AI Search share of voice, audits, backlink gaps, keyword clusters, schema, sitemap, GEO, and more.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-158",
+      "title": "shadcn/improve",
+      "url": "https://github.com/shadcn/improve",
+      "category": "AI Security & Red-Teaming",
+      "description": "Use your most capable model to audit your codebase and write plans for cheaper models to execute.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-159",
+      "title": "skills/secure-code-game",
+      "url": "https://github.com/skills/secure-code-game",
+      "category": "AI Security & Red-Teaming",
+      "description": "Learn to code securely while having fun through our popular open source in-editor experience, designed for developers, students, and anyone curious about security. Get started for free in under 2 minu",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-160",
+      "title": "snyk/agent-scan",
+      "url": "https://github.com/snyk/agent-scan",
+      "category": "AI Security & Red-Teaming",
+      "description": "Security scanner for AI agents, MCP servers and agent skills.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-161",
+      "title": "usestrix/strix",
+      "url": "https://github.com/usestrix/strix",
+      "category": "AI Security & Red-Teaming",
+      "description": "Open-source AI hackers to find and fix your app’s vulnerabilities.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-162",
+      "title": "vulnix0x4/a-better-antivirus",
+      "url": "https://github.com/vulnix0x4/a-better-antivirus",
+      "category": "AI Security & Red-Teaming",
+      "description": "Free open-source infostealer detector for Windows, macOS and Linux. Plants decoy passwords, wallets and tokens where stealers look and freezes any program that opens them. README says keep Windows Def",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-163",
+      "title": "vxcontrol/pentagi",
+      "url": "https://github.com/vxcontrol/pentagi",
+      "category": "AI Security & Red-Teaming",
+      "description": "Fully autonomous AI Agents system capable of performing complex penetration testing tasks",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-164",
+      "title": "x1xhlol/system-prompts-and-models-of-ai-tools",
+      "url": "https://github.com/x1xhlol/system-prompts-and-models-of-ai-tools",
+      "category": "AI Security & Red-Teaming",
+      "description": "FULL Augment Code, Claude Code, Cluely, CodeBuddy, Comet, Cursor, Devin AI, Junie, Kiro, Leap.new, Lovable, Manus, NotionAI, Orchids.app, Perplexity, Poke, Qoder, Replit, Same.dev, Trae, Traycer AI, V",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-165",
+      "title": "zaproxy/zaproxy",
+      "url": "https://github.com/zaproxy/zaproxy",
+      "category": "AI Security & Red-Teaming",
+      "description": "Source code of OWASP ZAP web application security scanner (Java/Gradle).",
+      "license": "Apache-2.0 (open source)"
+    },
+    {
+      "id": "res-166",
+      "title": "zhuyansen/awesome-claude-video-skills",
+      "url": "https://github.com/zhuyansen/awesome-claude-video-skills",
+      "category": "AI Security & Red-Teaming",
+      "description": "Open-source skills and toolkits that let Claude Code, Codex and other coding agents make video. 180 repos by type, each security-graded. English / 中文.",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-167",
+      "title": "automatic-ripping-machine/automatic-ripping-machine",
+      "url": "https://github.com/automatic-ripping-machine/automatic-ripping-machine",
+      "category": "Creative & Game Dev Apps",
+      "description": "Automatic Ripping Machine (ARM) Scripts",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-168",
+      "title": "bitwarden",
+      "url": "https://github.com/bitwarden",
+      "category": "Creative & Game Dev Apps",
+      "description": "Bitwarden · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-169",
+      "title": "deonmenezes/mantishack",
+      "url": "https://github.com/deonmenezes/mantishack",
+      "category": "Creative & Game Dev Apps",
+      "description": "Mantis Hack",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-170",
+      "title": "effekseer/Effekseer",
+      "url": "https://github.com/effekseer/Effekseer",
+      "category": "Creative & Game Dev Apps",
+      "description": "effekseer/Effekseer",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-171",
+      "title": "facefusion/facefusion",
+      "url": "https://github.com/facefusion/facefusion",
+      "category": "Creative & Game Dev Apps",
+      "description": "Industry leading face manipulation platform",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-172",
+      "title": "floci-io/floci",
+      "url": "https://github.com/floci-io/floci",
+      "category": "Creative & Game Dev Apps",
+      "description": "Light, fluffy, and always free - The AWS Local Emulator alternative · GitHub",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-173",
+      "title": "gelenmedya/rustyfiles",
+      "url": "https://github.com/gelenmedya/rustyfiles",
+      "category": "Creative & Game Dev Apps",
+      "description": "Fast file manager written in Rust: tabs, dual panes, archives opened as folders, Space to preview (Windows, macOS).",
+      "license": "Yes (MIT)"
+    },
+    {
+      "id": "res-174",
+      "title": "imputnet/cobalt",
+      "url": "https://github.com/imputnet/cobalt",
+      "category": "Creative & Game Dev Apps",
+      "description": "best way to save what you love",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-175",
+      "title": "kern/filepizza",
+      "url": "https://github.com/kern/filepizza",
+      "category": "Creative & Game Dev Apps",
+      "description": ":pizza: Peer-to-peer file transfers in your browser",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-176",
+      "title": "localsend/localsend",
+      "url": "https://github.com/localsend/localsend",
+      "category": "Creative & Game Dev Apps",
+      "description": "An open-source cross-platform alternative to AirDrop",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-177",
+      "title": "milind-soni/OpenMausBot",
+      "url": "https://github.com/milind-soni/OpenMausBot",
+      "category": "Creative & Game Dev Apps",
+      "description": "Open-source Grok Bot alternative with a virtual machine that bots can use",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-178",
+      "title": "msc24x/hunter",
+      "url": "https://github.com/msc24x/hunter",
+      "category": "Creative & Game Dev Apps",
+      "description": "A powerful open-source platform for creating and hosting coding or academic contests for education and hiring",
+      "license": "Free (open source; check repo license)"
+    },
+    {
+      "id": "res-179",
+      "title": "Natively-AI-assistant/natively-cluely-ai-assistant",
+      "url": "https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant",
+      "category": "Creative & Game Dev Apps",
+      "description": "AI interview copilot and meeting assistant for macOS and Windows. Install on macOS with brew install --cask Natively-AI-assistant/tap/natively, or download from the releases page. The license is sourc",
+      "license": "Check upstream repo"
+    },
+    {
+      "id": "res-180",
+      "title": "navidrome/navidrome",
+      "url": "https://github.com/navidrome/navidrome",
+      "category": "Creative & Game Dev Apps",
+      "description": "🎧 Your Personal Streaming Service",
+      "license": "Free (open source; check repo license)"
+    }
+  ]
+}
