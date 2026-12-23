@@ -12,12 +12,12 @@ async function dismissWelcome(page: Page) {
   }
 }
 
-test.describe('Playtester Visual Audit — Beginner UX Upgrade', () => {
+test.describe('Playtester Visual Audit — 2D Isometric RPG Odyssey', () => {
   test.beforeAll(() => {
     fs.mkdirSync(OUT, { recursive: true });
   });
 
-  test('Desktop friendly UX captures', async ({ page }, testInfo) => {
+  test('Desktop RPG Odyssey captures', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'desktop', 'Desktop captures run once');
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -27,34 +27,56 @@ test.describe('Playtester Visual Audit — Beginner UX Upgrade', () => {
 
     await page.goto('/');
     await expect(page.getByText('Welcome back')).toBeVisible();
+    await dismissWelcome(page);
 
-    // Re-open Welcome Guide if previously dismissed in earlier test DB
-    await page.getByTestId('guide-btn').click();
-    await expect(page.getByTestId('welcome-guide-modal')).toBeVisible();
-    await page.screenshot({ path: path.join(OUT, 'ux-01-welcome-guide.png') });
-    await page.getByTestId('welcome-explore-btn').click();
+    // 1. Playable Isometric World Map
+    await expect(page.getByTestId('world-map-canvas')).toBeVisible();
+    await page.waitForTimeout(350);
+    await page.screenshot({ path: path.join(OUT, 'rpg-01-world-map.png'), fullPage: true });
 
-    // Hub with Start-Here card + Orbital Blueprint Map
-    await page.waitForTimeout(400);
-    await page.screenshot({ path: path.join(OUT, 'ux-02-hub-desktop.png'), fullPage: true });
+    // 2. Command Hub Briefing
+    await page.getByTestId('map-open-hub-btn').click();
+    await expect(page.getByTestId('command-hub-view')).toBeVisible();
+    await page.getByTestId('hub-choice-1').click();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: path.join(OUT, 'rpg-02-command-hub.png'), fullPage: true });
 
-    // Mission 1.1 with Concept Primer + opened Glossary Chip (deterministic regardless of progress order)
+    // 3. System Loadout Screen
+    await page.getByTestId('nav-loadout').click();
+    await expect(page.getByTestId('loadout-view')).toBeVisible();
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(OUT, 'rpg-03-loadout.png'), fullPage: true });
+
+    // 4. Knowledge Matrix Skill Tree
+    await page.getByTestId('nav-ladder').click();
+    await expect(page.getByTestId('skill-tree-view')).toBeVisible();
+    await page.waitForTimeout(200);
+    await page.screenshot({ path: path.join(OUT, 'rpg-04-skill-tree.png'), fullPage: true });
+
+    // 5. Walkable Zone Explorer (World 1)
+    await page.getByTestId('nav-hub').click();
     await page.getByTestId('world-card-1').click();
-    await page.getByTestId('mission-card-1.1').click();
-    await expect(page.getByTestId('concept-primer')).toBeVisible();
-    await page.getByTestId('glossary-chip-sram').click();
-    await expect(page.getByTestId('glossary-chip-card')).toBeVisible();
-    await page.screenshot({ path: path.join(OUT, 'ux-03-mission-primer.png'), fullPage: true });
+    await expect(page.getByTestId('zone-explorer-canvas')).toBeVisible();
+    await page.waitForTimeout(300);
+    await page.screenshot({ path: path.join(OUT, 'rpg-05-zone-explorer.png'), fullPage: true });
 
-    // Library -> Plain-English Glossary tab
-    await page.getByTestId('nav-codex').click();
-    await expect(page.getByTestId('glossary-view')).toBeVisible();
-    await page.screenshot({ path: path.join(OUT, 'ux-04-glossary-desktop.png') });
+    // 6. Debug Compilation Arena + S-Rank Victory Scorecard (Mission 1.1)
+    await page.getByTestId('mission-card-1.1').click();
+    await expect(page.getByTestId('debug-arena-banner')).toBeVisible();
+    const lab = page.getByTestId('practice-lab-card');
+    await lab.getByRole('button', { name: /SRAM \/ L1-L2/i }).nth(0).click();
+    await lab.getByRole('button', { name: /RAM \/ VRAM/i }).nth(1).click();
+    await lab.getByRole('button', { name: /NVMe SSD/i }).nth(2).click();
+    await lab.getByRole('button', { name: /Object Store/i }).nth(3).click();
+    await page.getByRole('button', { name: /Run Memory Allocation Benchmark/i }).click();
+    await expect(page.getByTestId('victory-scorecard')).toBeVisible();
+    await page.waitForTimeout(250);
+    await page.screenshot({ path: path.join(OUT, 'rpg-06-debug-arena-victory.png'), fullPage: true });
 
     expect(errors).toEqual([]);
   });
 
-  test('Mobile friendly UX captures (Learn | Practice switch)', async ({ page }, testInfo) => {
+  test('Mobile Zone Explorer capture (Virtual Joystick)', async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== 'mobile', 'Mobile captures run once');
     const errors: string[] = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -64,16 +86,13 @@ test.describe('Playtester Visual Audit — Beginner UX Upgrade', () => {
 
     await page.goto('/');
     await dismissWelcome(page);
-    await page.getByTestId('start-next-mission-btn').click();
-    await expect(page.getByTestId('mobile-stage-learn')).toBeVisible();
-    await page.screenshot({ path: path.join(OUT, 'ux-05-mission-learn-mobile.png'), fullPage: true });
-
+    await page.getByTestId('world-card-1').click();
+    await expect(page.getByTestId('zone-explorer-canvas')).toBeVisible();
+    await expect(page.getByTestId('virtual-joystick')).toBeVisible();
+    await page.waitForTimeout(300);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     expect(overflow).toBe(false);
-
-    await page.getByTestId('mobile-start-practice-btn').click();
-    await page.waitForTimeout(250);
-    await page.screenshot({ path: path.join(OUT, 'ux-06-mission-practice-mobile.png'), fullPage: true });
+    await page.screenshot({ path: path.join(OUT, 'rpg-07-zone-mobile.png'), fullPage: true });
 
     expect(errors).toEqual([]);
   });

@@ -15,16 +15,23 @@ import {
   GraduationCap,
   Play,
   Clock,
+  ShieldCheck,
+  Radio,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MISSION_LIST, WORLDS, getWorldMeta, getWorldMissions } from '@shared/missions';
 import { LEARNING_CONTENT } from '@shared/learningContent';
+import { computeArchitectStats } from '@shared/rpgData';
 import { useGameStore } from '@client/store/gameStore';
 import { audioEngine } from '@client/audio/audioEngine';
-import { StationHubCanvas } from '@client/hub/StationHubCanvas';
+import { WorldMapCanvas } from '@client/game/WorldMapCanvas';
+import { ZoneExplorerCanvas } from '@client/game/ZoneExplorerCanvas';
+import { ArchitectPortrait } from '@client/game/characterRig';
+import { LoadoutScreen } from '@client/components/rpg/LoadoutScreen';
+import { SkillTreeScreen } from '@client/components/rpg/SkillTreeScreen';
+import { CommandHubModal } from '@client/components/rpg/CommandHubModal';
 import { MissionView } from '@client/components/MissionView';
 import { PagerDrillView } from '@client/components/PagerDrillView';
-import { AbstractionLadder } from '@client/components/AbstractionLadder';
 import { ResourceCodex } from '@client/components/ResourceCodex';
 import { WelcomeGuideModal } from '@client/components/WelcomeGuideModal';
 import {
@@ -41,6 +48,8 @@ export const App: React.FC = () => {
   const activeView = useGameStore((s) => s.activeView);
   const activeWorldId = useGameStore((s) => s.activeWorldId);
   const progress = useGameStore((s) => s.progress);
+  const unlockedModules = useGameStore((s) => s.unlockedModules);
+  const equippedArtifactIds = useGameStore((s) => s.equippedArtifactIds);
   const settings = useGameStore((s) => s.settings);
   const duePagerCount = useGameStore((s) => s.duePagerCount);
   const stationMasteryPct = useGameStore((s) => s.stationMasteryPct);
@@ -50,6 +59,7 @@ export const App: React.FC = () => {
   const setView = useGameStore((s) => s.setView);
   const openWorld = useGameStore((s) => s.openWorld);
   const openMission = useGameStore((s) => s.openMission);
+  const toggleEquipArtifact = useGameStore((s) => s.toggleEquipArtifact);
   const setConnectModal = useGameStore((s) => s.setConnectModal);
   const setSettingsDrawer = useGameStore((s) => s.setSettingsDrawer);
   const setWelcomeGuide = useGameStore((s) => s.setWelcomeGuide);
@@ -106,11 +116,25 @@ export const App: React.FC = () => {
   }, [progress]);
   const recGuide = LEARNING_CONTENT[nextRecommended.id];
   const recWorld = getWorldMeta(nextRecommended.worldId);
+  const stats = useMemo(
+    () => computeArchitectStats(progress, unlockedModules.length),
+    [progress, unlockedModules.length],
+  );
 
   const navItems = [
-    { id: 'hub' as const, label: 'Campaign', testId: 'nav-hub', icon: Compass },
-    { id: 'pager' as const, label: 'Drills', testId: 'nav-pager', icon: BellRing, badge: duePagerCount },
+    { id: 'hub' as const, label: 'World Map', testId: 'nav-hub', icon: Compass },
+    { id: 'loadout' as const, label: 'Loadout', testId: 'nav-loadout', icon: ShieldCheck },
     { id: 'ladder' as const, label: 'Skills', testId: 'nav-ladder', icon: Layers },
+    { id: 'command-hub' as const, label: 'Hub', testId: 'nav-command-hub', icon: Radio },
+    { id: 'pager' as const, label: 'Drills', testId: 'nav-pager', icon: BellRing, badge: duePagerCount },
+    { id: 'codex' as const, label: 'Library', testId: 'nav-codex', icon: BookOpen },
+  ];
+
+  const mobileNavItems = [
+    { id: 'hub' as const, label: 'Map', testId: 'nav-hub', icon: Compass },
+    { id: 'loadout' as const, label: 'Gear', testId: 'nav-loadout', icon: ShieldCheck },
+    { id: 'ladder' as const, label: 'Skills', testId: 'nav-ladder', icon: Layers },
+    { id: 'pager' as const, label: 'Drills', testId: 'nav-pager', icon: BellRing, badge: duePagerCount },
     { id: 'codex' as const, label: 'Library', testId: 'nav-codex', icon: BookOpen },
   ];
 
@@ -123,13 +147,15 @@ export const App: React.FC = () => {
             onClick={() => setView('hub')}
             className="flex min-h-[40px] items-center gap-2.5 text-left"
           >
-            <img src="/favicon.svg" alt="" className="h-8 w-8 shrink-0" />
+            <ArchitectPortrait size={34} mood="focused" className="hidden sm:block" />
+            <img src="/favicon.svg" alt="" className="h-8 w-8 shrink-0 sm:hidden" />
             <div className="leading-tight">
               <div className="text-sm font-bold tracking-tight text-[#EAE4D7] sm:text-base">
                 Neural Forge
               </div>
-              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#F2A65A]">
-                {completedCount}/{MISSION_LIST.length} Cleared · {stationMasteryPct}%
+              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#00E5FF] sm:whitespace-nowrap">
+                LVL {stats.level} · {completedCount}/{MISSION_LIST.length}
+                <span className="hidden sm:inline"> · {stats.tokens} TKN</span>
               </div>
             </div>
           </button>
@@ -144,7 +170,7 @@ export const App: React.FC = () => {
                   key={item.id}
                   data-testid={item.testId}
                   onClick={() => setView(item.id)}
-                  className={`relative inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-3 text-xs font-medium transition ${
+                  className={`relative inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition ${
                     active ? 'bg-[#1F2734] text-[#F2A65A]' : 'text-[#9AA3B2] hover:bg-[#171D27] hover:text-[#EAE4D7]'
                   }`}
                 >
@@ -296,12 +322,14 @@ export const App: React.FC = () => {
               </button>
             </div>
 
-            <StationHubCanvas
+            <WorldMapCanvas
               progress={progress}
-              duePagerCount={duePagerCount}
+              recommendedWorldId={nextRecommended.worldId}
               reducedMotion={settings.reducedMotion}
-              disableShake={settings.disableShake}
-              onSelectWorld={openWorld}
+              onEnterWorld={openWorld}
+              onOpenCommandHub={() => setView('command-hub')}
+              onOpenLoadout={() => setView('loadout')}
+              onOpenSkillTree={() => setView('ladder')}
             />
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -360,6 +388,15 @@ export const App: React.FC = () => {
               <p className="mt-1 text-sm text-[#9AA3B2]">{activeWorld.tagline}</p>
             </div>
 
+            <ZoneExplorerCanvas
+              worldId={activeWorld.id}
+              missions={activeWorldMissions}
+              progress={progress}
+              reducedMotion={settings.reducedMotion}
+              onEnterMission={openMission}
+              onOpenCommandHub={() => setView('command-hub')}
+            />
+
             <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
               {activeWorldMissions.map((m, idx) => {
                 const p = progress[m.id];
@@ -406,8 +443,31 @@ export const App: React.FC = () => {
           <MissionView />
         ) : activeView === 'pager' ? (
           <PagerDrillView />
-        ) : activeView === 'ladder' ? (
-          <AbstractionLadder />
+        ) : activeView === 'loadout' ? (
+          <LoadoutScreen
+            playerName={settings.playerName}
+            progress={progress}
+            unlockedCount={unlockedModules.length}
+            equippedIds={equippedArtifactIds}
+            reducedMotion={settings.reducedMotion}
+            onToggleEquip={toggleEquipArtifact}
+            onBack={() => setView('hub')}
+            onOpenMission={openMission}
+          />
+        ) : activeView === 'command-hub' ? (
+          <CommandHubModal
+            initialWorldId={activeWorldId}
+            onBack={() => setView('hub')}
+            onLaunchMission={openMission}
+          />
+        ) : activeView === 'ladder' || activeView === 'skilltree' ? (
+          <SkillTreeScreen
+            playerName={settings.playerName}
+            progress={progress}
+            unlockedCount={unlockedModules.length}
+            onBack={() => setView('hub')}
+            onLaunchMission={openMission}
+          />
         ) : (
           <ResourceCodex />
         )}
@@ -418,8 +478,8 @@ export const App: React.FC = () => {
         aria-label="Mobile navigation"
         className="safe-bottom fixed inset-x-0 bottom-0 z-30 border-t border-[#2B3546] bg-[#10141B]/95 backdrop-blur-sm md:hidden"
       >
-        <div className="grid grid-cols-4 gap-1 px-2 py-1.5">
-          {navItems.map((item) => {
+        <div className="grid grid-cols-5 gap-1 px-1.5 py-1.5">
+          {mobileNavItems.map((item) => {
             const Icon = item.icon;
             const active = activeView === item.id || (item.id === 'hub' && (activeView === 'world' || activeView === 'mission'));
             return (

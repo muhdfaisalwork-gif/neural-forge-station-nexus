@@ -15,7 +15,12 @@ export type SfxEvent =
   | 'boss_clear'
   | 'fail'
   | 'alert'
-  | 'barge_in';
+  | 'barge_in'
+  | 'step'
+  | 'interact'
+  | 'beam'
+  | 'shield'
+  | 'victory';
 
 class ProceduralAudioEngine {
   private ctx: AudioContext | null = null;
@@ -244,6 +249,78 @@ class ProceduralAudioEngine {
         osc.connect(gain).connect(this.sfxGain);
         osc.start(now);
         osc.stop(now + 0.13);
+        break;
+      }
+      case 'step': {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(160 * pitchScale, now);
+        osc.frequency.exponentialRampToValueAtTime(75, now + 0.04);
+        gain.gain.setValueAtTime(0.045, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.connect(gain).connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.05);
+        break;
+      }
+      case 'interact': {
+        [587.33, 880].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const t = now + i * 0.045;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.09, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
+          osc.connect(gain).connect(this.sfxGain!);
+          osc.start(t);
+          osc.stop(t + 0.13);
+        });
+        break;
+      }
+      case 'beam': {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 1100;
+        osc.frequency.setValueAtTime(920, now);
+        osc.frequency.exponentialRampToValueAtTime(240, now + 0.18);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+        osc.connect(filter).connect(gain).connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.2);
+        break;
+      }
+      case 'shield': {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(510, now + 0.16);
+        gain.gain.setValueAtTime(0.09, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain).connect(this.sfxGain);
+        osc.start(now);
+        osc.stop(now + 0.19);
+        break;
+      }
+      case 'victory': {
+        [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const t = now + i * 0.075;
+          osc.frequency.setValueAtTime(freq, t);
+          gain.gain.setValueAtTime(0.15, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
+          osc.connect(gain).connect(this.sfxGain!);
+          osc.start(t);
+          osc.stop(t + 0.47);
+        });
         break;
       }
     }

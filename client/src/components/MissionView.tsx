@@ -19,6 +19,8 @@ import { useGameStore } from '@client/store/gameStore';
 import { ParetoChart } from '@client/components/ParetoChart';
 import { HintTutorDrawer } from '@client/components/HintTutorDrawer';
 import { TermPopover } from '@client/components/TermPopover';
+import { DebugArenaBanner } from '@client/components/rpg/DebugArenaBanner';
+import { VictoryScorecard } from '@client/components/rpg/VictoryScorecard';
 import type { MissionId, VerifierResult, WorldId } from '@shared/types';
 import { Mission11Lab, Mission12Lab, Mission13Lab, Mission14Lab } from '@client/worlds/World1Labs';
 import { Mission21Lab, Mission22Lab, Mission23Lab } from '@client/worlds/World2Labs';
@@ -59,6 +61,9 @@ const FRIENDLY_CATEGORY: Record<string, string> = {
 export const MissionView: React.FC = () => {
   const missionId = useGameStore((s) => s.activeMissionId);
   const guidedMode = useGameStore((s) => s.settings.guidedMode);
+  const reducedMotion = useGameStore((s) => s.settings.reducedMotion);
+  const progress = useGameStore((s) => s.progress);
+  const unlockedModules = useGameStore((s) => s.unlockedModules);
   const failedAttempts = useGameStore((s) => s.failedAttempts[missionId] ?? 0);
   const openWorld = useGameStore((s) => s.openWorld);
   const openMission = useGameStore((s) => s.openMission);
@@ -261,6 +266,12 @@ export const MissionView: React.FC = () => {
           </div>
         )}
 
+        <DebugArenaBanner
+          missionId={mission.id}
+          lastResult={lastResult}
+          reducedMotion={reducedMotion}
+        />
+
         <div data-testid="practice-lab-card" className="panel-card p-4 sm:p-5">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-[#2B3546] pb-2.5">
             <span className="font-mono-tech flex items-center gap-1.5 text-xs uppercase tracking-wider text-[#3CC7B5]">
@@ -320,6 +331,17 @@ export const MissionView: React.FC = () => {
                 </button>
               ) : null}
             </div>
+
+            {lastResult.passed && (
+              <VictoryScorecard
+                mission={mission}
+                result={lastResult}
+                progress={progress}
+                unlockedCount={unlockedModules.length}
+                onOpenLoadout={() => setView('loadout')}
+                onOpenSkillTree={() => setView('ladder')}
+              />
+            )}
 
             {lastResult.passed && (
               <div

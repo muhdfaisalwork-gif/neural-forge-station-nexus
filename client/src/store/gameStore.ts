@@ -13,7 +13,7 @@ import type {
   WorldId,
 } from '@shared/types';
 
-export type ActiveView = 'hub' | 'world' | 'mission' | 'pager' | 'ladder' | 'codex';
+export type ActiveView = 'hub' | 'world' | 'zone' | 'mission' | 'pager' | 'ladder' | 'codex' | 'loadout' | 'skilltree' | 'command-hub';
 
 const DEFAULT_SETTINGS: GameSettings = {
   playerName: 'Architect',
@@ -57,6 +57,7 @@ interface GameStore {
   showWelcomeGuide: boolean;
   libraryTab: 'glossary' | 'resources';
   failedAttempts: Record<string, number>;
+  equippedArtifactIds: string[];
   lastResult: VerifierResult | null;
   toast: ToastMessage | null;
   shakePulse: number;
@@ -72,6 +73,7 @@ interface GameStore {
   setWelcomeGuide: (open: boolean) => void;
   dismissWelcomeGuide: (openFirstMission?: boolean) => Promise<void>;
   setLibraryTab: (tab: 'glossary' | 'resources') => void;
+  toggleEquipArtifact: (artifactId: string) => void;
   updateSettings: (patch: Partial<GameSettings>) => Promise<void>;
   submitMissionResult: (missionId: MissionId, worldId: WorldId, result: VerifierResult, unlockModuleName?: string) => Promise<void>;
   refreshFsrs: () => Promise<void>;
@@ -114,6 +116,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   showWelcomeGuide: false,
   libraryTab: 'glossary',
   failedAttempts: {},
+  equippedArtifactIds: [],
   lastResult: null,
   toast: null,
   shakePulse: 0,
@@ -252,6 +255,17 @@ export const useGameStore = create<GameStore>((set, get) => ({
   setLibraryTab: (tab) => {
     audioEngine.play('click');
     set({ libraryTab: tab });
+  },
+
+  toggleEquipArtifact: (artifactId) => {
+    audioEngine.play('toggle');
+    set((s) => {
+      const exists = s.equippedArtifactIds.includes(artifactId);
+      const next = exists
+        ? s.equippedArtifactIds.filter((id) => id !== artifactId)
+        : [...s.equippedArtifactIds.slice(-5), artifactId];
+      return { equippedArtifactIds: next };
+    });
   },
 
   updateSettings: async (patch) => {

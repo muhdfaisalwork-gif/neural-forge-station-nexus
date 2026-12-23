@@ -161,4 +161,54 @@ test.describe('Neural Forge: Station Nexus — Full E2E Flow', () => {
     await page.getByRole('button', { name: /Retry Connection/i }).click();
     await expect(page.getByTestId('host-offline-overlay')).toBeHidden({ timeout: 8000 });
   });
+
+  test('RPG Odyssey: World Map, Zone Explorer, Command Hub, Loadout, Skill Tree & Debug Arena', async ({ page }) => {
+    await page.goto('/');
+    await dismissWelcomeIfOpen(page);
+
+    // World Map renders cleanly
+    await expect(page.getByTestId('world-map-canvas')).toBeVisible();
+
+    // Command Hub dialogue choices
+    await page.getByTestId('map-open-hub-btn').click();
+    await expect(page.getByTestId('command-hub-view')).toBeVisible();
+    await page.getByTestId('hub-choice-1').click();
+    await expect(page.getByTestId('hub-launch-recommended-btn')).toBeVisible();
+
+    // Loadout screen + artifact slot inspector
+    await page.getByRole('button', { name: /Back to World Map/i }).click();
+    await page.getByTestId('map-open-loadout-btn').click();
+    await expect(page.getByTestId('loadout-view')).toBeVisible();
+    await page.getByTestId('artifact-slot-1.4').click();
+    await expect(page.getByTestId('artifact-inspector')).toContainText('Supabase RLS Lockbox');
+
+    // Skill Tree constellation
+    await page.getByRole('button', { name: /World Map/i }).first().click();
+    await page.getByTestId('map-open-skilltree-btn').click();
+    await expect(page.getByTestId('skill-tree-view')).toBeVisible();
+    await page.getByTestId('skill-node-node-5.1').click();
+    await expect(page.getByTestId('skill-node-inspector')).toContainText("Kahn's DAG Swarm");
+
+    // Enter World 1 -> walkable Zone Explorer + keyboard move + zero overflow
+    await page.getByRole('button', { name: /World Map/i }).first().click();
+    await page.getByTestId('world-card-1').click();
+    await expect(page.getByTestId('zone-explorer-canvas')).toBeVisible();
+    await page.keyboard.down('d');
+    await page.waitForTimeout(180);
+    await page.keyboard.up('d');
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(overflow).toBe(false);
+
+    // Enter Mission 1.1 -> Debug Arena + pass triggers Victory Scorecard
+    await page.getByTestId('mission-card-1.1').click();
+    await ensurePracticeTab(page);
+    await expect(page.getByTestId('debug-arena-banner')).toBeVisible();
+    const lab = page.getByTestId('practice-lab-card');
+    await lab.getByRole('button', { name: /SRAM \/ L1-L2/i }).nth(0).click();
+    await lab.getByRole('button', { name: /RAM \/ VRAM/i }).nth(1).click();
+    await lab.getByRole('button', { name: /NVMe SSD/i }).nth(2).click();
+    await lab.getByRole('button', { name: /Object Store/i }).nth(3).click();
+    await page.getByRole('button', { name: /Run Memory Allocation Benchmark/i }).click();
+    await expect(page.getByTestId('victory-scorecard')).toBeVisible();
+  });
 });

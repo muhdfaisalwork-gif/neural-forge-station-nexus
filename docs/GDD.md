@@ -6,10 +6,23 @@
 
 You are the Principal AI Systems Architect aboard **Station Nexus**. Diagnose stalling memory tiers, stabilize exploding gradients, isolate multi-tenant SQL leaks, tune Transformer KV caches, wire cycle-free agent DAGs, and survive red-team CTF drills — all in tactile, touch-friendly engineering simulations hosted exclusively on your own PC over Wi-Fi.
 
-## 2. Core Loop
+## 2. Core Loop & 2D Isometric RPG Systems
 
-- **Inner Loop (2–10 min per contract):** Open a bay from the 2.5D Orbital Station Hub → manipulate tactile controls or real SQL/JS sandboxes → run deterministic F2P/P2P/Security/Perf checks → receive layered audio/visual feedback (harmonic chord, trauma shake, hit-stop, particle burst) → inspect **3-axis Pareto histograms** comparing your solution to engineering targets.
-- **Outer Loop (Multi-Session):** Cleared contracts unlock reusable black-box modules on the **Abstraction Ladder**. Between sessions, **`ts-fsrs` On-Call Pager Alerts** schedule 3-minute spaced-repetition incident checks persisted in the host PC's SQLite WAL database.
+- **Playable World Map (*The Architect's Pathway*):** Walk between all 6 floating isometric world islands (`W1` Silicon Foundry → `W6` OWASP Citadel & Spaceport) as **Muhammad Faisal Afzal ("The AI Architect")** with hovering companion drone **NEXUS-01** using `WASD`/Arrows, click/tap, or the mobile virtual joystick.
+- **Walkable Isometric Sector Zones:** Each world renders an interactive `9×7` chamber featuring **Frank AI** (Command Hub hologram), glowing Mission Terminals, eBPF floor trace lines, firewall laser boundaries, corner minimap, and patrolling **Threat Entities**.
+- **Command Hub, System Loadout & Knowledge Matrix:** Visit the Lahore Command Hub for branching 4-choice plain-English briefings with Frank AI, inspect equipped gear + 19 unlockable artifacts in **System Loadout**, and navigate the 5-branch constellation **Skill Tree**.
+- **Inner Loop (2–10 min per contract):** Approach a terminal or boss → review the 60-second Concept Primer → engage the live **Debug Compilation Arena** alongside the real interactive lab (`sql.js`, `quickjs-emscripten`, React Flow, Three.js, deterministic verifiers) → earn an inline **S/A/B-Rank Victory Scorecard** (XP, Level, Tokens, unlocked module) + **3-axis Pareto histograms**.
+- **Outer Loop (Multi-Session):** Cleared contracts unlock artifacts and Skill Tree nodes derived cleanly from SQLite WAL progress. Between sessions, **`ts-fsrs` On-Call Pager Alerts** schedule 3-minute spaced-repetition incident checks.
+
+## 2B. Threat Entity Bestiary
+
+| Threat Entity | Class | Weakness |
+|---|---|---|
+| `Prompt Injection Wyrm` | Adversarial Exploit (OWASP LLM01) | Meta-Prompt Guard & Rule of Two |
+| `Rogue Agent Loop` | Infinite Recursion | Kahn's DAG Topological Sort & Circuit Breaker |
+| `Indirect Poisoning Parasite` | RAG Data Contamination | Context Verification & Citation Auditing |
+| `Memory Leak Glitch` | Buffer & VRAM Overflow | Memory Tiers, Paged KV & WAL Isolation |
+| `BOSS: The Backprop Leviathan` | Apex Training Instability | Autograd Defense, ReLU/GELU & Gradient Clipping |
 
 ## 3. Campaign Index (6 Worlds · 19 Contracts · Parts 1–21)
 
