@@ -3,6 +3,8 @@ import { api } from '@client/lib/api';
 import { audioEngine } from '@client/audio/audioEngine';
 import { getWorldMeta } from '@shared/missions';
 import type {
+  ArcadeModeId,
+  ArcadeScoreRecord,
   FsrsCardState,
   GameSettings,
   HealthResponse,
@@ -13,7 +15,20 @@ import type {
   WorldId,
 } from '@shared/types';
 
-export type ActiveView = 'hub' | 'world' | 'zone' | 'mission' | 'pager' | 'ladder' | 'codex' | 'loadout' | 'skilltree' | 'command-hub';
+export type ActiveView =
+  | 'hub'
+  | 'arcade'
+  | 'cyber'
+  | 'plug-first'
+  | 'world'
+  | 'zone'
+  | 'mission'
+  | 'pager'
+  | 'ladder'
+  | 'codex'
+  | 'loadout'
+  | 'skilltree'
+  | 'command-hub';
 
 const DEFAULT_SETTINGS: GameSettings = {
   playerName: 'Architect',
@@ -29,6 +44,8 @@ const DEFAULT_SETTINGS: GameSettings = {
   tutorModel: '',
   guidedMode: true,
   onboardingDismissed: false,
+  pacingMode: 'cozy',
+  textScale: 100,
 };
 
 export interface ToastMessage {
@@ -54,7 +71,10 @@ interface GameStore {
   stationMasteryPct: number;
   showConnectModal: boolean;
   showSettingsDrawer: boolean;
+  showToolkitDrawer: boolean;
   showWelcomeGuide: boolean;
+  activeArcadeMode: ArcadeModeId | null;
+  leaderboard: ArcadeScoreRecord[];
   libraryTab: 'glossary' | 'resources';
   failedAttempts: Record<string, number>;
   equippedArtifactIds: string[];
@@ -70,6 +90,16 @@ interface GameStore {
   openMission: (missionId: MissionId) => void;
   setConnectModal: (open: boolean) => void;
   setSettingsDrawer: (open: boolean) => void;
+  setToolkitDrawer: (open: boolean) => void;
+  openArcade: (mode?: ArcadeModeId | null) => void;
+  refreshLeaderboard: (mode?: ArcadeModeId) => Promise<void>;
+  submitArcadeScore: (payload: {
+    modeId: ArcadeModeId;
+    alias: string;
+    score: number;
+    comboMax: number;
+    durationSec: number;
+  }) => Promise<{ ok: boolean; rank?: number; error?: string }>;
   setWelcomeGuide: (open: boolean) => void;
   dismissWelcomeGuide: (openFirstMission?: boolean) => Promise<void>;
   setLibraryTab: (tab: 'glossary' | 'resources') => void;
@@ -113,7 +143,10 @@ export const useGameStore = create<GameStore>((set, get) => ({
   stationMasteryPct: 0,
   showConnectModal: false,
   showSettingsDrawer: false,
+  showToolkitDrawer: false,
   showWelcomeGuide: false,
+  activeArcadeMode: null,
+  leaderboard: [],
   libraryTab: 'glossary',
   failedAttempts: {},
   equippedArtifactIds: [],
@@ -237,6 +270,40 @@ export const useGameStore = create<GameStore>((set, get) => ({
   setSettingsDrawer: (open) => {
     audioEngine.play('click');
     set({ showSettingsDrawer: open });
+  },
+
+  setToolkitDrawer: (open) => {
+    audioEngine.play('click');
+    set({ showToolkitDrawer: open });
+  },
+
+  openArcade: (mode = null) => {
+    audioEngine.play('click');
+    set({ activeView: 'arcade', activeArcadeMode: mode });
+  },
+
+  refreshLeaderboard: async (mode) => {
+    try {
+      const res = await api.getLeaderboard(mode, 50);
+      set({ leaderboard: res.entries });
+    } catch {
+      // ignore while offline
+    }
+  },
+
+  submitArcadeScore: async (payload) => {
+    try {
+      const res = await api.submitArcadeScore({
+        ...payload,
+        pacingMode: get().settings.pacingMode ?? 'arcade',
+        deviceLabel: detectDeviceLabel(),
+      });
+      await get().refreshLeaderboard(payload.modeId);
+      get().pushToast(`Hall of Fame #${res.rank}: ${res.record.score.toLocaleString()} pts`, 'pass');
+      return { ok: true, rank: res.rank };
+    } catch (e) {
+      return { ok: false, error: (e as Error).message };
+    }
   },
 
   setWelcomeGuide: (open) => {

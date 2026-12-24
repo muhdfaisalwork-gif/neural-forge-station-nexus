@@ -211,4 +211,71 @@ test.describe('Neural Forge: Station Nexus — Full E2E Flow', () => {
     await page.getByRole('button', { name: /Run Memory Allocation Benchmark/i }).click();
     await expect(page.getByTestId('victory-scorecard')).toBeVisible();
   });
+
+  test('Dual-Mode Arcade Hub, 4 Cabinets, Hall of Fame, Cyber Citadel, Pocket Toolkit & Plug-First Lab', async ({ page }) => {
+    await page.goto('/');
+    await dismissWelcomeIfOpen(page);
+
+    // Zero horizontal overflow on Hub with new dual-mode strip & header icons
+    const hubOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(hubOverflow).toBe(false);
+
+    // Pocket Toolkit Drawer (CIDR + VRAM)
+    await page.getByTestId('toolkit-btn').click();
+    await expect(page.getByTestId('pocket-toolkit-drawer')).toBeVisible();
+    await expect(page.getByTestId('toolkit-cidr-result')).toContainText('254');
+    await page.getByTestId('toolkit-tab-vram').click();
+    await expect(page.getByTestId('toolkit-vram-result')).toContainText('Total VRAM');
+    await page.getByLabel('Close toolkit').click();
+
+    // Plug-First Hardware Lab
+    await page.getByTestId('open-plug-first-btn').click();
+    await expect(page.getByTestId('plug-first-lab')).toBeVisible();
+    await page.getByTestId('plug-rj45-btn').click();
+    await page.getByTestId('plug-gpu-btn').click();
+    await page.getByTestId('plug-killswitch-btn').click();
+    await expect(page.getByTestId('plug-first-complete')).toBeVisible();
+
+    // 4-Act Citadel of Cyber-Defense
+    await page.getByRole('button', { name: /Back to World Map/i }).click();
+    await page.getByTestId('open-cyber-citadel-btn').click();
+    await expect(page.getByTestId('cyber-citadel-view')).toBeVisible();
+    await page.getByTestId('cyber-act-4').click();
+    await expect(page.getByRole('heading', { name: 'Act 4: OWASP Agentic Citadel' })).toBeVisible();
+
+    // Arcade Hub -> launch Super Architect Bros -> check Learning Bar -> Finish & Save -> check Debrief
+    await page.getByRole('button', { name: /Back to Hub/i }).click();
+    await page.getByTestId('open-arcade-hub-btn').click();
+    await expect(page.getByTestId('arcade-hub-view')).toBeVisible();
+    await page.getByTestId('play-arcade-super-architect-bros').click();
+    await expect(page.getByTestId('arcade-super-architect-bros')).toBeVisible();
+    await expect(page.getByTestId('arcade-concept-ticker')).toBeVisible();
+    const legend = page.getByTestId('arcade-learning-legend');
+    if (!(await legend.isVisible().catch(() => false))) {
+      await page.getByRole('button', { name: /Legend/i }).click();
+    }
+    await expect(legend).toBeVisible();
+    await page.getByRole('button', { name: /Finish & Save/i }).click();
+    await expect(page.getByTestId('arcade-learning-debrief')).toBeVisible();
+    await page.getByTestId('arcade-alias-input').fill('E2EHero');
+    await page.getByTestId('arcade-submit-score-btn').click();
+    await expect(page.getByTestId('arcade-learning-debrief')).toBeVisible();
+    await page.getByRole('button', { name: /Back to Arcade Hub/i }).click();
+    await expect(page.getByTestId('hall-of-fame-panel')).toContainText('E2EHero');
+
+    // Quick smoke render of remaining 3 cabinets
+    await page.getByTestId('play-arcade-sandbox-bros').click();
+    await expect(page.getByTestId('arcade-sandbox-bros')).toBeVisible();
+    await page.getByRole('button', { name: /Back to Arcade Hub/i }).click();
+
+    await page.getByTestId('play-arcade-latency-rush').click();
+    await expect(page.getByTestId('arcade-latency-rush')).toBeVisible();
+    await page.getByRole('button', { name: /Back to Arcade Hub/i }).click();
+
+    await page.getByTestId('play-arcade-cut-prompt-td').click();
+    await expect(page.getByTestId('arcade-cut-prompt-td')).toBeVisible();
+
+    const arcOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(arcOverflow).toBe(false);
+  });
 });

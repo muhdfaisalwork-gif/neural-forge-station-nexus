@@ -2,11 +2,14 @@ import { DatabaseSync } from 'node:sqlite';
 import fs from 'node:fs';
 import path from 'node:path';
 import type {
+  ArcadeModeId,
+  ArcadeScoreRecord,
   EcdEvent,
   FsrsCardState,
   GameSettings,
   MissionId,
   MissionProgress,
+  PacingMode,
   ParetoRunRecord,
   UnlockedModule,
 } from '../shared/types.js';
@@ -25,6 +28,8 @@ export const DEFAULT_SETTINGS: GameSettings = {
   tutorModel: '',
   guidedMode: true,
   onboardingDismissed: false,
+  pacingMode: 'cozy',
+  textScale: 100,
 };
 
 const SEED_FSRS_CARDS: Omit<FsrsCardState, 'due' | 'stability' | 'difficulty' | 'elapsedDays' | 'scheduledDays' | 'reps' | 'lapses' | 'state' | 'lastReview'>[] = [
@@ -217,6 +222,19 @@ export class GameDatabase {
         payload_json TEXT NOT NULL,
         timestamp TEXT NOT NULL
       );
+
+      CREATE TABLE IF NOT EXISTS hall_of_fame (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        mode_id TEXT NOT NULL,
+        alias TEXT NOT NULL,
+        score INTEGER NOT NULL,
+        combo_max INTEGER NOT NULL DEFAULT 1,
+        duration_sec INTEGER NOT NULL DEFAULT 1,
+        pacing_mode TEXT NOT NULL DEFAULT 'arcade',
+        device_label TEXT NOT NULL DEFAULT 'Browser',
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_hof_mode_score ON hall_of_fame(mode_id, score DESC);
     `);
 
     const now = new Date().toISOString();
@@ -601,6 +619,84 @@ export class GameDatabase {
       },
       result: { extensions: JSON.parse(r.payload_json) },
       timestamp: r.timestamp,
+    }));
+  }
+
+  public recordArcadeScore(entry: {
+    modeId: ArcadeModeId;
+    alias: string;
+    score: number;
+    comboMax: number;
+    durationSec: number;
+    pacingMode: PacingMode;
+    deviceLabel: string;
+  }): { id: number; rank: number; record: ArcadeScoreRecord } {
+    const cleanAlias = entry.alias.replace(/[^A-Za-z0-9 _.-]/g, '').trim().slice(0, 24) || 'Architect';
+    const createdAt = new Date().toISOString();
+    const res = this.db
+      .prepare(
+        `INSERT INTO hall_of_fame (mode_id, alias, score, combo_max, duration_sec, pacing_mode, device_label, created_at)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
+      )
+      .run(
+        entry.modeId,
+        cleanAlias,
+        Math.round(entry.score),
+        Math.max(1, Math.round(entry.comboMax)),
+        Math.max(1, Math.round(entry.durationSec)),
+        entry.pacingMode,
+        entry.deviceLabel.slice(0, 60),
+        createdAt,
+      );
+    const id = Number(res.lastInsertRowid);
+    const higher = this.db
+      .prepare('SELECT COUNT(*) as cnt FROM hall_of_fame WHERE mode_id = ? AND score > ?')
+      .get(entry.modeId, Math.round(entry.score)) as { cnt: number };
+    const record: ArcadeScoreRecord = {
+      id,
+      modeId: entry.modeId,
+      alias: cleanAlias,
+      score: Math.round(entry.score),
+      comboMax: Math.max(1, Math.round(entry.comboMax)),
+      durationSec: Math.max(1, Math.round(entry.durationSec)),
+      pacingMode: entry.pacingMode,
+      deviceLabel: entry.deviceLabel.slice(0, 60),
+      createdAt,
+    };
+    return { id, rank: higher.cnt + 1, record };
+  }
+
+  public getHallOfFame(modeId?: ArcadeModeId, limit = 50): ArcadeScoreRecord[] {
+    const clamped = Math.max(1, Math.min(50, Math.round(limit)));
+    const rows = (
+      modeId
+        ? this.db
+            .prepare('SELECT * FROM hall_of_fame WHERE mode_id = ? ORDER BY score DESC, id ASC LIMIT ?')
+            .all(modeId, clamped)
+        : this.db
+            .prepare('SELECT * FROM hall_of_fame ORDER BY score DESC, id ASC LIMIT ?')
+            .all(clamped)
+    ) as {
+      id: number;
+      mode_id: ArcadeModeId;
+      alias: string;
+      score: number;
+      combo_max: number;
+      duration_sec: number;
+      pacing_mode: PacingMode;
+      device_label: string;
+      created_at: string;
+    }[];
+    return rows.map((r) => ({
+      id: r.id,
+      modeId: r.mode_id,
+      alias: r.alias,
+      score: r.score,
+      comboMax: r.combo_max,
+      durationSec: r.duration_sec,
+      pacingMode: r.pacing_mode,
+      deviceLabel: r.device_label,
+      createdAt: r.created_at,
     }));
   }
 

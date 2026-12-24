@@ -24,6 +24,22 @@ You are the Principal AI Systems Architect aboard **Station Nexus**. Diagnose st
 | `Memory Leak Glitch` | Buffer & VRAM Overflow | Memory Tiers, Paged KV & WAL Isolation |
 | `BOSS: The Backprop Leviathan` | Apex Training Instability | Autograd Defense, ReLU/GELU & Gradient Clipping |
 
+## 2C. Dual-Mode Arcade Hub, Hall of Fame & 4-Act Cyber Citadel
+
+- **4 Classic Playable Arcade Cabinets (`client/src/arcade/`):**
+  - **Super Architect Bros** (Mario-style platformer with 100 ms coyote time, 110 ms jump buffering, variable jump height, `?` Compute Blocks, Debug Pipe, and Boss Bridge patch switch).
+  - **Sandbox Bros** (Snow Bros-style Containment Tower arena — freeze enemies into Firecracker Sandbox Spheres and kick to chain-crush waves).
+  - **Latency Rush** (Sonic-style streaming runner — Async/KV speed pads, `20 ms AudioSocket` gates, VAD barge-in springs, and token scatter on hit).
+  - **Cut the Prompt & RAG Tower Defense** (wire-defusal mini-game + BM25/pgvector/RRF/Cross-Encoder tower lane).
+- **4-Layer Arcade Learning Loop (embedded in every cabinet):**
+  1. **Visual Legend** (`ArcadeLearningBar`) — open by default on desktop in Cozy mode, collapsed on mobile `<640px`, explaining every icon in plain English.
+  2. **Live NEXUS-01 Field Note Ticker** — updates dynamically on token pickups, enemy stomps, freezes, speed pads, gates, spikes, wire cuts, and tower deploys.
+  3. **2-Step Answer-to-Power-Up Quiz Overlay** (`ArcadeQuizOverlay`) — pauses action, shows a plain-English **Why This Matters** explanation (right or wrong), never auto-closes, and resumes on **Continue Playing →** (`Enter`/`Space`).
+  4. **Post-Run Learning Debrief** (`ArcadeRunDebrief`) — lists every concept seen/nailed/to review with 1-click links to the matching Deep Lab mission and Pocket Glossary.
+- **Local Top-50 Hall of Fame:** Persisted in SQLite WAL (`hall_of_fame` table) via `/api/arcade/leaderboard` and `/api/arcade/scores` with server-side score plausibility checks.
+- **Friendly Career Workbench Upgrades:** `Cozy / Arcade / Hardcore` pacing modes, `100% / 125% / 150%` text scaling, **5-Tier Career Ladder** (Intern → Principal Architect / CISO), **Plug-First Hardware Lab**, **Architect Pocket Toolkit** (CIDR / VRAM / Token Cost / Glossary), and **NEXUS-01 3-Tier Signal Tracer (`[H]`)**.
+- **World 4: Citadel of Cyber-Defense (Clean-Room MIT):** 4-Act progression from Cyber Hygiene & Passkeys (Act 1) → Phishing & MITM (Act 2) → SQLi & XSS (Act 3) → OWASP Agentic Citadel (Act 4).
+
 ## 3. Campaign Index (6 Worlds · 19 Contracts · Parts 1–21)
 
 | World | Code | Focus | Contracts | Sandbox / Viewport | Status |

@@ -114,6 +114,31 @@ export interface FsrsCardState {
   lastReview: string | null;
 }
 
+export type PacingMode = 'cozy' | 'arcade' | 'hardcore';
+export type TextScale = 100 | 125 | 150;
+export type ArcadeModeId =
+  | 'super-architect-bros'
+  | 'sandbox-bros'
+  | 'latency-rush'
+  | 'cut-prompt-td';
+
+export interface ArcadeScoreRecord {
+  id: number;
+  modeId: ArcadeModeId;
+  alias: string;
+  score: number;
+  comboMax: number;
+  durationSec: number;
+  pacingMode: PacingMode;
+  deviceLabel: string;
+  createdAt: string;
+}
+
+export interface HallOfFameResponse {
+  entries: ArcadeScoreRecord[];
+  total: number;
+}
+
 export interface GameSettings {
   playerName: string;
   masterVolume: number; // 0..1
@@ -128,6 +153,8 @@ export interface GameSettings {
   tutorModel: string;
   guidedMode: boolean;
   onboardingDismissed: boolean;
+  pacingMode: PacingMode;
+  textScale: TextScale;
 }
 
 export interface UnlockedModule {

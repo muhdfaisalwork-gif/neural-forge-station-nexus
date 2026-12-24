@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { HelpCircle, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import type { MissionMeta } from '@shared/types';
 import { LEARNING_CONTENT } from '@shared/learningContent';
@@ -9,7 +9,7 @@ interface HintTutorDrawerProps {
   mission: MissionMeta;
 }
 
-const TIER_LABELS = ['Gentle Nudge', 'Direction', 'Near-Solution'];
+const TIER_LABELS = ['Layer Pinpoint', 'Socratic Nudge', 'Guided Patch'];
 
 export const HintTutorDrawer: React.FC<HintTutorDrawerProps> = ({ mission }) => {
   const [open, setOpen] = useState(false);
@@ -17,6 +17,18 @@ export const HintTutorDrawer: React.FC<HintTutorDrawerProps> = ({ mission }) => 
   const [question, setQuestion] = useState('');
   const [reply, setReply] = useState<string | null>(null);
   const guide = LEARNING_CONTENT[mission.id];
+
+  // Press [H] anytime outside text inputs to toggle NEXUS-01 Signal Tracer
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.target instanceof HTMLElement && (['INPUT', 'TEXTAREA', 'SELECT'].includes(e.target.tagName) || e.target.closest('.cm-editor'))) return;
+      if (e.key.toLowerCase() === 'h' && !e.ctrlKey && !e.metaKey && !e.altKey) {
+        setOpen((o) => !o);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
 
   const revealNext = () => {
     audioEngine.play('toggle');
@@ -74,7 +86,7 @@ export const HintTutorDrawer: React.FC<HintTutorDrawerProps> = ({ mission }) => 
       >
         <span className="flex items-center gap-2">
           <HelpCircle size={16} className="text-[#F2A65A]" />
-          Guided Hints &amp; Study Coach (Hint {tier + 1}/3: {TIER_LABELS[tier]})
+          NEXUS-01 Signal Tracer [H] (Tier {tier + 1}/3: {TIER_LABELS[tier]})
         </span>
         {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
       </button>

@@ -17,11 +17,15 @@ import {
   Clock,
   ShieldCheck,
   Radio,
+  Gamepad2,
+  Wrench,
+  Calculator,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MISSION_LIST, WORLDS, getWorldMeta, getWorldMissions } from '@shared/missions';
 import { LEARNING_CONTENT } from '@shared/learningContent';
 import { computeArchitectStats } from '@shared/rpgData';
+import { computeCareerTier } from '@shared/arcadeData';
 import { useGameStore } from '@client/store/gameStore';
 import { audioEngine } from '@client/audio/audioEngine';
 import { WorldMapCanvas } from '@client/game/WorldMapCanvas';
@@ -30,6 +34,10 @@ import { ArchitectPortrait } from '@client/game/characterRig';
 import { LoadoutScreen } from '@client/components/rpg/LoadoutScreen';
 import { SkillTreeScreen } from '@client/components/rpg/SkillTreeScreen';
 import { CommandHubModal } from '@client/components/rpg/CommandHubModal';
+import { ArcadeHubView } from '@client/arcade/ArcadeHubView';
+import { CyberCitadelView } from '@client/components/CyberCitadelView';
+import { PlugFirstHardwareLab } from '@client/components/PlugFirstHardwareLab';
+import { PocketToolkitDrawer } from '@client/components/PocketToolkitDrawer';
 import { MissionView } from '@client/components/MissionView';
 import { PagerDrillView } from '@client/components/PagerDrillView';
 import { ResourceCodex } from '@client/components/ResourceCodex';
@@ -62,12 +70,25 @@ export const App: React.FC = () => {
   const toggleEquipArtifact = useGameStore((s) => s.toggleEquipArtifact);
   const setConnectModal = useGameStore((s) => s.setConnectModal);
   const setSettingsDrawer = useGameStore((s) => s.setSettingsDrawer);
+  const showToolkitDrawer = useGameStore((s) => s.showToolkitDrawer);
+  const setToolkitDrawer = useGameStore((s) => s.setToolkitDrawer);
+  const activeArcadeMode = useGameStore((s) => s.activeArcadeMode);
+  const leaderboard = useGameStore((s) => s.leaderboard);
+  const openArcade = useGameStore((s) => s.openArcade);
+  const refreshLeaderboard = useGameStore((s) => s.refreshLeaderboard);
+  const submitArcadeScore = useGameStore((s) => s.submitArcadeScore);
   const setWelcomeGuide = useGameStore((s) => s.setWelcomeGuide);
   const updateSettings = useGameStore((s) => s.updateSettings);
 
   useEffect(() => {
     void bootstrap();
   }, [bootstrap]);
+
+  // Apply gentle text-scale preference (100% / 125% / 150%)
+  useEffect(() => {
+    const scale = settings.textScale ?? 100;
+    document.documentElement.style.fontSize = scale === 150 ? '120%' : scale === 125 ? '110%' : '100%';
+  }, [settings.textScale]);
 
   // Unlock iOS Safari / browser Web Audio on first user gesture
   useEffect(() => {
@@ -120,20 +141,23 @@ export const App: React.FC = () => {
     () => computeArchitectStats(progress, unlockedModules.length),
     [progress, unlockedModules.length],
   );
+  const careerTier = useMemo(() => computeCareerTier(stats.xp), [stats.xp]);
 
   const navItems = [
-    { id: 'hub' as const, label: 'World Map', testId: 'nav-hub', icon: Compass },
-    { id: 'loadout' as const, label: 'Loadout', testId: 'nav-loadout', icon: ShieldCheck },
-    { id: 'ladder' as const, label: 'Skills', testId: 'nav-ladder', icon: Layers },
-    { id: 'command-hub' as const, label: 'Hub', testId: 'nav-command-hub', icon: Radio },
-    { id: 'pager' as const, label: 'Drills', testId: 'nav-pager', icon: BellRing, badge: duePagerCount },
-    { id: 'codex' as const, label: 'Library', testId: 'nav-codex', icon: BookOpen },
+    { id: 'hub' as const, label: 'Map', testId: 'nav-hub', icon: Compass, title: 'World Map & Campaign Missions (1–6)' },
+    { id: 'arcade' as const, label: 'Arcade', testId: 'nav-arcade', icon: Gamepad2, title: '4 playable arcade games with live AI & cyber lessons' },
+    { id: 'cyber' as const, label: 'Cyber', testId: 'nav-cyber', icon: Shield, title: '4-Act Cybersecurity scenarios from Passkeys to OWASP' },
+    { id: 'loadout' as const, label: 'Gear', testId: 'nav-loadout', icon: ShieldCheck, title: 'Inspect your Architect loadout & unlocked modules' },
+    { id: 'ladder' as const, label: 'Skills', testId: 'nav-ladder', icon: Layers, title: 'Explore the 5-branch AI & Cyber Skill Tree' },
+    { id: 'command-hub' as const, label: 'Hub', testId: 'nav-command-hub', icon: Radio, title: 'Talk with Frank AI at the Lahore Command Hub' },
+    { id: 'pager' as const, label: 'Drills', testId: 'nav-pager', icon: BellRing, badge: duePagerCount, title: 'Quick 3-minute spaced-repetition incident drills' },
+    { id: 'codex' as const, label: 'Library', testId: 'nav-codex', icon: BookOpen, title: 'Plain-English Glossary & 180+ curated resources' },
   ];
 
   const mobileNavItems = [
     { id: 'hub' as const, label: 'Map', testId: 'nav-hub', icon: Compass },
-    { id: 'loadout' as const, label: 'Gear', testId: 'nav-loadout', icon: ShieldCheck },
-    { id: 'ladder' as const, label: 'Skills', testId: 'nav-ladder', icon: Layers },
+    { id: 'arcade' as const, label: 'Arcade', testId: 'nav-arcade', icon: Gamepad2 },
+    { id: 'cyber' as const, label: 'Cyber', testId: 'nav-cyber', icon: Shield },
     { id: 'pager' as const, label: 'Drills', testId: 'nav-pager', icon: BellRing, badge: duePagerCount },
     { id: 'codex' as const, label: 'Library', testId: 'nav-codex', icon: BookOpen },
   ];
@@ -142,26 +166,26 @@ export const App: React.FC = () => {
     <div className="blueprint-grid flex min-h-screen flex-col bg-[#10141B] text-[#EAE4D7]">
       {/* Top telemetry bar */}
       <header className="safe-top sticky top-0 z-30 border-b border-[#2B3546] bg-[#10141B]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-3 py-2.5 sm:px-5">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-1.5 px-2.5 py-2 sm:gap-2 sm:px-4">
           <button
             onClick={() => setView('hub')}
-            className="flex min-h-[40px] items-center gap-2.5 text-left"
+            className="flex min-h-[38px] shrink-0 items-center gap-2 text-left"
           >
             <ArchitectPortrait size={34} mood="focused" className="hidden sm:block" />
-            <img src="/favicon.svg" alt="" className="h-8 w-8 shrink-0 sm:hidden" />
+            <img src="/favicon.svg" alt="" className="h-7 w-7 shrink-0 sm:hidden" />
             <div className="leading-tight">
-              <div className="text-sm font-bold tracking-tight text-[#EAE4D7] sm:text-base">
+              <div className="whitespace-nowrap text-[13px] font-bold tracking-tight text-[#EAE4D7] sm:text-base">
                 Neural Forge
               </div>
-              <div className="font-mono-tech text-[10px] uppercase tracking-wider text-[#00E5FF] sm:whitespace-nowrap">
+              <div className="whitespace-nowrap font-mono-tech text-[9.5px] uppercase tracking-wider text-[#00E5FF] sm:text-[10px]">
                 LVL {stats.level} · {completedCount}/{MISSION_LIST.length}
-                <span className="hidden sm:inline"> · {stats.tokens} TKN</span>
+                <span className="hidden 2xl:inline"> · {stats.tokens} TKN</span>
               </div>
             </div>
           </button>
 
           {/* Desktop/tablet navigation */}
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Primary navigation">
+          <nav className="hidden items-center gap-0.5 md:flex lg:gap-1" aria-label="Primary navigation">
             {navItems.map((item) => {
               const Icon = item.icon;
               const active = activeView === item.id || (item.id === 'hub' && (activeView === 'world' || activeView === 'mission'));
@@ -169,8 +193,9 @@ export const App: React.FC = () => {
                 <button
                   key={item.id}
                   data-testid={item.testId}
+                  title={item.title}
                   onClick={() => setView(item.id)}
-                  className={`relative inline-flex min-h-[38px] shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg px-2.5 text-xs font-medium transition ${
+                  className={`relative inline-flex min-h-[36px] shrink-0 items-center gap-1 whitespace-nowrap rounded-lg px-2 text-xs font-medium transition lg:px-2.5 ${
                     active ? 'bg-[#1F2734] text-[#F2A65A]' : 'text-[#9AA3B2] hover:bg-[#171D27] hover:text-[#EAE4D7]'
                   }`}
                 >
@@ -187,7 +212,18 @@ export const App: React.FC = () => {
           </nav>
 
           {/* Action utilities */}
-          <div className="flex items-center gap-1.5">
+          <div className="flex shrink-0 items-center gap-1">
+            <button
+              type="button"
+              data-testid="toolkit-btn"
+              onClick={() => setToolkitDrawer(true)}
+              aria-label="Open Architect Pocket Toolkit"
+              title="Pocket Toolkit (CIDR, VRAM, Token Cost, Glossary)"
+              className="inline-flex h-9 min-w-[34px] items-center justify-center gap-1 rounded-lg border border-[#00E5FF]/40 bg-[#00E5FF]/10 px-1.5 text-xs font-medium text-[#00E5FF] hover:bg-[#00E5FF]/20 sm:h-10 sm:min-w-[38px] sm:px-2"
+            >
+              <Calculator size={15} />
+              <span className="hidden 2xl:inline">Toolkit</span>
+            </button>
             <button
               onClick={() => {
                 audioEngine.play('toggle');
@@ -195,32 +231,34 @@ export const App: React.FC = () => {
               }}
               data-testid="guided-mode-toggle"
               title="Toggle beginner-friendly Guided Mode vs compact Architect Mode"
-              className={`touch-btn hidden items-center gap-1.5 rounded-lg border px-2.5 text-xs font-medium transition lg:inline-flex ${
+              className={`hidden h-10 items-center gap-1 rounded-lg border px-2 text-xs font-medium transition 2xl:inline-flex ${
                 settings.guidedMode
                   ? 'border-[#F2A65A]/55 bg-[#F2A65A]/12 text-[#F2A65A]'
                   : 'border-[#2B3546] bg-[#171D27] text-[#9AA3B2]'
               }`}
             >
-              <GraduationCap size={15} />
+              <GraduationCap size={14} />
               <span>{settings.guidedMode ? 'Guided' : 'Pro'}</span>
             </button>
             <button
               onClick={() => setWelcomeGuide(true)}
               data-testid="guide-btn"
               aria-label="Open Quick Start Guide"
-              className="touch-btn inline-flex items-center gap-1 rounded-lg border border-[#2B3546] bg-[#171D27] px-2.5 text-xs font-medium text-[#EAE4D7] hover:border-[#F2A65A]"
+              title="Quick Start Guide"
+              className="inline-flex h-9 min-w-[34px] items-center justify-center gap-1 rounded-lg border border-[#2B3546] bg-[#171D27] px-1.5 text-xs font-medium text-[#EAE4D7] hover:border-[#F2A65A] sm:h-10 sm:min-w-[38px] sm:px-2"
             >
               <HelpCircle size={15} className="text-[#F2A65A]" />
-              <span className="hidden sm:inline">Guide</span>
+              <span className="hidden 2xl:inline">Guide</span>
             </button>
             <button
               onClick={() => setConnectModal(true)}
               data-testid="connect-mobile-btn"
-              className="touch-btn inline-flex items-center gap-1.5 rounded-lg border border-[#3CC7B5]/45 bg-[#3CC7B5]/10 px-2.5 text-xs font-medium text-[#3CC7B5] hover:bg-[#3CC7B5]/20 sm:px-3"
+              title="Connect Phone or Tablet over Wi-Fi"
+              className="inline-flex h-9 min-w-[34px] items-center justify-center gap-1 rounded-lg border border-[#3CC7B5]/45 bg-[#3CC7B5]/10 px-1.5 text-xs font-medium text-[#3CC7B5] hover:bg-[#3CC7B5]/20 sm:h-10 sm:min-w-[38px] sm:px-2"
               aria-label="Connect Phone or Tablet"
             >
               <Smartphone size={15} />
-              <span className="hidden sm:inline">Phone/LAN</span>
+              <span className="hidden 2xl:inline">LAN</span>
             </button>
             <button
               onClick={() => {
@@ -229,7 +267,7 @@ export const App: React.FC = () => {
               }}
               data-testid="audio-mute-btn"
               aria-label={settings.muted ? 'Unmute audio' : 'Mute audio'}
-              className="touch-btn inline-flex items-center justify-center rounded-lg border border-[#2B3546] bg-[#171D27] text-[#EAE4D7] hover:border-[#F2A65A]"
+              className="inline-flex h-9 min-w-[34px] items-center justify-center rounded-lg border border-[#2B3546] bg-[#171D27] px-1.5 text-[#EAE4D7] hover:border-[#F2A65A] sm:h-10 sm:min-w-[38px] sm:px-2"
             >
               {settings.muted ? <VolumeX size={16} className="text-[#E85D4A]" /> : <Volume2 size={16} className="text-[#3CC7B5]" />}
             </button>
@@ -237,7 +275,7 @@ export const App: React.FC = () => {
               onClick={() => setSettingsDrawer(true)}
               data-testid="settings-btn"
               aria-label="Open Settings"
-              className="touch-btn inline-flex items-center justify-center rounded-lg border border-[#2B3546] bg-[#171D27] text-[#EAE4D7] hover:border-[#F2A65A]"
+              className="inline-flex h-9 min-w-[34px] items-center justify-center rounded-lg border border-[#2B3546] bg-[#171D27] px-1.5 text-[#EAE4D7] hover:border-[#F2A65A] sm:h-10 sm:min-w-[38px] sm:px-2"
             >
               <Settings size={16} />
             </button>
@@ -272,7 +310,11 @@ export const App: React.FC = () => {
                     : 'Pro Mode is ON — jump straight into labs with compact controls.'}
                 </p>
               </div>
-              <div className="panel-inset flex items-center gap-4 px-4 py-2.5 font-mono-tech text-xs">
+              <div className="panel-inset flex flex-wrap items-center gap-3 px-4 py-2.5 font-mono-tech text-xs">
+                <div>
+                  <span className="text-[#9AA3B2]">Tier {careerTier.tier} </span>
+                  <span className="font-bold" style={{ color: careerTier.color }}>{careerTier.title}</span>
+                </div>
                 <div>
                   <span className="text-[#9AA3B2]">Progress </span>
                   <span className="font-bold text-[#F2A65A]">{stationMasteryPct}%</span>
@@ -283,6 +325,65 @@ export const App: React.FC = () => {
                     {duePagerCount}
                   </span>
                 </div>
+              </div>
+            </div>
+
+            {/* Dual-Mode Quick Strip: Arcade / Cyber Citadel / Plug-First Hardware Lab */}
+            <div className="space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono-tech text-[10.5px] font-bold uppercase tracking-wider text-[#F2A65A]">
+                  Choose How You Want to Learn Today
+                </span>
+                <span className="text-[11px] text-[#9AA3B2]">
+                  All modes share one XP profile &amp; work 100% offline on your PC.
+                </span>
+              </div>
+              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                <button
+                  type="button"
+                  data-testid="open-arcade-hub-btn"
+                  onClick={() => openArcade(null)}
+                  className="panel-card flex items-center justify-between gap-2 border-[#F2A65A]/45 bg-[#121C2D] px-4 py-3 text-left transition hover:border-[#F2A65A]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Gamepad2 size={18} className="shrink-0 text-[#F2A65A]" />
+                    <div>
+                      <div className="text-xs font-bold text-[#EAE4D7]">Arcade Mode (4 Cabinets)</div>
+                      <div className="text-[10.5px] text-[#9AA3B2]">Learn AI &amp; cyber live via Mario, Snow Bros, Sonic &amp; RAG TD</div>
+                    </div>
+                  </div>
+                  <span className="shrink-0 font-mono-tech text-[10px] font-bold text-[#F2A65A]">PLAY →</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="open-cyber-citadel-btn"
+                  onClick={() => setView('cyber')}
+                  className="panel-card flex items-center justify-between gap-2 border-[#E85D4A]/45 bg-[#121C2D] px-4 py-3 text-left transition hover:border-[#E85D4A]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Shield size={18} className="shrink-0 text-[#E85D4A]" />
+                    <div>
+                      <div className="text-xs font-bold text-[#EAE4D7]">4-Act Cyber Citadel</div>
+                      <div className="text-[10.5px] text-[#9AA3B2]">Step-by-step security: Passkeys → Phishing → SQLi → OWASP</div>
+                    </div>
+                  </div>
+                  <span className="shrink-0 font-mono-tech text-[10px] font-bold text-[#FCA5A5]">ENTER →</span>
+                </button>
+                <button
+                  type="button"
+                  data-testid="open-plug-first-btn"
+                  onClick={() => setView('plug-first')}
+                  className="panel-card flex items-center justify-between gap-2 border-[#00E5FF]/45 bg-[#121C2D] px-4 py-3 text-left transition hover:border-[#00E5FF]"
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Wrench size={18} className="shrink-0 text-[#00E5FF]" />
+                    <div>
+                      <div className="text-xs font-bold text-[#EAE4D7]">Plug-First Hardware Lab</div>
+                      <div className="text-[10.5px] text-[#9AA3B2]">Start with zero code: patch RJ45 cables, GPU &amp; kill switch</div>
+                    </div>
+                  </div>
+                  <span className="shrink-0 font-mono-tech text-[10px] font-bold text-[#00E5FF]">START →</span>
+                </button>
               </div>
             </div>
 
@@ -439,6 +540,33 @@ export const App: React.FC = () => {
               })}
             </div>
           </div>
+        ) : activeView === 'arcade' ? (
+          <ArcadeHubView
+            activeMode={activeArcadeMode}
+            playerName={settings.playerName}
+            pacingMode={settings.pacingMode ?? 'cozy'}
+            reducedMotion={settings.reducedMotion}
+            leaderboard={leaderboard}
+            onSelectMode={(mode) => openArcade(mode)}
+            onRefreshLeaderboard={(mode) => void refreshLeaderboard(mode)}
+            onSubmitScore={submitArcadeScore}
+            onOpenMission={openMission}
+            onOpenCyber={() => setView('cyber')}
+            onOpenPlugFirst={() => setView('plug-first')}
+            onOpenToolkit={() => setToolkitDrawer(true)}
+          />
+        ) : activeView === 'cyber' ? (
+          <CyberCitadelView
+            onBack={() => setView('hub')}
+            onLaunchArcade={(mode) => openArcade(mode)}
+            onOpenMission={openMission}
+          />
+        ) : activeView === 'plug-first' ? (
+          <PlugFirstHardwareLab
+            onBack={() => setView('hub')}
+            onStartArcade={() => openArcade('super-architect-bros')}
+            onOpenMission={openMission}
+          />
         ) : activeView === 'mission' ? (
           <MissionView />
         ) : activeView === 'pager' ? (
@@ -527,6 +655,7 @@ export const App: React.FC = () => {
       <WelcomeGuideModal />
       <ConnectDeviceModal />
       <SettingsDrawer />
+      <PocketToolkitDrawer open={showToolkitDrawer} onClose={() => setToolkitDrawer(false)} />
       <PinGateModal />
       <HostOfflineOverlay />
     </div>

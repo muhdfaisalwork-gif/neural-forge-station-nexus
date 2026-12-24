@@ -1,11 +1,15 @@
 import type {
+  ArcadeModeId,
+  ArcadeScoreRecord,
   EcdEvent,
   FsrsCardState,
   GameSettings,
   GameStateResponse,
+  HallOfFameResponse,
   HealthResponse,
   MissionId,
   MissionProgress,
+  PacingMode,
   ParetoRunRecord,
 } from '@shared/types';
 
@@ -79,6 +83,25 @@ export const api = {
     }),
   tutor: (payload: { missionId: string; question: string; hints: string[]; tier: number }) =>
     requestJson<{ mode: string; reply: string }>('/api/tutor', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    }),
+  getLeaderboard: (mode?: ArcadeModeId, limit = 50) => {
+    const params = new URLSearchParams();
+    if (mode) params.set('mode', mode);
+    params.set('limit', String(limit));
+    return requestJson<HallOfFameResponse>(`/api/arcade/leaderboard?${params.toString()}`);
+  },
+  submitArcadeScore: (payload: {
+    modeId: ArcadeModeId;
+    alias: string;
+    score: number;
+    comboMax: number;
+    durationSec: number;
+    pacingMode: PacingMode;
+    deviceLabel: string;
+  }) =>
+    requestJson<{ ok: boolean; id: number; rank: number; record: ArcadeScoreRecord }>('/api/arcade/scores', {
       method: 'POST',
       body: JSON.stringify(payload),
     }),

@@ -20,7 +20,8 @@ import {
   setSessionCookie,
   verifyPin,
 } from './security.js';
-import type { MissionId } from '../shared/types.js';
+import type { ArcadeModeId, MissionId } from '../shared/types.js';
+import { isPlausibleArcadeScore } from '../shared/arcadeData.js';
 
 const TOTAL_MISSIONS = 19; // 4 in W1 + 3 each in W2-W6
 
@@ -89,7 +90,7 @@ export async function createGameServer(opts: ServerOptions = {}): Promise<{
   await app.register(fastifyRateLimit, {
     max: 600,
     timeWindow: '1 minute',
-    allowList: (req) => !req.url.startsWith('/api/'),
+    allowList: (req) => !req.url.startsWith('/api/') || req.url.startsWith('/api/health'),
   });
 
   app.addHook('onSend', async (_req, reply, payload) => {
@@ -183,6 +184,8 @@ export async function createGameServer(opts: ServerOptions = {}): Promise<{
       tutorModel: z.string().max(80).optional(),
       guidedMode: z.boolean().optional(),
       onboardingDismissed: z.boolean().optional(),
+      pacingMode: z.enum(['cozy', 'arcade', 'hardcore']).optional(),
+      textScale: z.union([z.literal(100), z.literal(125), z.literal(150)]).optional(),
     });
     const parsed = schema.safeParse(req.body);
     if (!parsed.success) return reply.code(400).send({ error: 'Invalid settings.' });
@@ -227,6 +230,33 @@ export async function createGameServer(opts: ServerOptions = {}): Promise<{
     const { missionId } = req.params as { missionId: string };
     if (!/^[1-6]\.[1-4]$/.test(missionId)) return reply.code(400).send({ error: 'Invalid missionId.' });
     return { missionId, runs: db.getParetoRuns(missionId as MissionId) };
+  });
+
+  app.get('/api/arcade/leaderboard', async (req) => {
+    const q = req.query as { mode?: string; limit?: string };
+    const validModes: ArcadeModeId[] = ['super-architect-bros', 'sandbox-bros', 'latency-rush', 'cut-prompt-td'];
+    const mode = q.mode && validModes.includes(q.mode as ArcadeModeId) ? (q.mode as ArcadeModeId) : undefined;
+    const limit = Math.max(1, Math.min(50, Number(q.limit ?? 50) || 50));
+    const entries = db.getHallOfFame(mode, limit);
+    return { entries, total: entries.length };
+  });
+
+  app.post('/api/arcade/scores', async (req, reply) => {
+    const schema = z.object({
+      modeId: z.enum(['super-architect-bros', 'sandbox-bros', 'latency-rush', 'cut-prompt-td']),
+      alias: z.string().min(1).max(32),
+      score: z.number().int().min(0),
+      comboMax: z.number().int().min(1).max(999).default(1),
+      durationSec: z.number().int().min(1).max(7200).default(10),
+      pacingMode: z.enum(['cozy', 'arcade', 'hardcore']).default('arcade'),
+      deviceLabel: z.string().max(60).default('Browser'),
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) return reply.code(400).send({ error: 'Invalid arcade score payload.' });
+    const check = isPlausibleArcadeScore(parsed.data.modeId, parsed.data.score, parsed.data.durationSec);
+    if (!check.ok) return reply.code(400).send({ error: check.reason ?? 'Score failed plausibility check.' });
+    const saved = db.recordArcadeScore(parsed.data);
+    return { ok: true, ...saved };
   });
 
   app.get('/api/fsrs', async () => {

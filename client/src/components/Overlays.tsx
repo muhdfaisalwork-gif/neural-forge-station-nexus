@@ -275,6 +275,56 @@ export const SettingsDrawer: React.FC = () => {
           </div>
 
           <div className="space-y-3 border-t border-[#2B3546] pt-4">
+            <div className="text-xs font-medium uppercase tracking-wider text-[#9AA3B2]">Pacing &amp; Text Size</div>
+            <div>
+              <div className="mb-1.5 text-[11px] text-[#9AA3B2]">Pacing Mode</div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {(
+                  [
+                    { id: 'cozy', label: 'Cozy' },
+                    { id: 'arcade', label: 'Arcade' },
+                    { id: 'hardcore', label: 'Hardcore' },
+                  ] as const
+                ).map((pm) => (
+                  <button
+                    key={pm.id}
+                    type="button"
+                    data-testid={`pacing-${pm.id}-btn`}
+                    onClick={() => void updateSettings({ pacingMode: pm.id })}
+                    className={`min-h-[38px] rounded-lg border text-xs font-bold transition ${
+                      (settings.pacingMode ?? 'cozy') === pm.id
+                        ? 'border-[#3CC7B5] bg-[#3CC7B5]/20 text-[#3CC7B5]'
+                        : 'border-[#2B3546] bg-[#0B0E14] text-[#9AA3B2]'
+                    }`}
+                  >
+                    {pm.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+            <div>
+              <div className="mb-1.5 text-[11px] text-[#9AA3B2]">Text Scale</div>
+              <div className="grid grid-cols-3 gap-1.5">
+                {([100, 125, 150] as const).map((sc) => (
+                  <button
+                    key={sc}
+                    type="button"
+                    data-testid={`text-scale-${sc}-btn`}
+                    onClick={() => void updateSettings({ textScale: sc })}
+                    className={`min-h-[38px] rounded-lg border font-mono-tech text-xs font-bold transition ${
+                      (settings.textScale ?? 100) === sc
+                        ? 'border-[#F2A65A] bg-[#F2A65A]/20 text-[#F2A65A]'
+                        : 'border-[#2B3546] bg-[#0B0E14] text-[#9AA3B2]'
+                    }`}
+                  >
+                    {sc}%
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          <div className="space-y-3 border-t border-[#2B3546] pt-4">
             <div className="text-xs font-medium uppercase tracking-wider text-[#9AA3B2]">Learning & Accessibility</div>
             {[
               { key: 'guidedMode' as const, label: 'Guided Beginner Mode', desc: 'Show 60-second Concept Primers, analogies & inline slider tips.' },

@@ -178,4 +178,36 @@ describe('Neural Forge LAN Server & SQLite DB', () => {
     expect(body.primaryUrl).toMatch(/:3012$/);
     expect(body.lanUrls.every((u: string) => u.endsWith(':3012'))).toBe(true);
   });
+
+  it('persists Hall of Fame arcade scores sorted descending and rejects implausible spikes', async () => {
+    const bad = await app.inject({
+      method: 'POST',
+      url: '/api/arcade/scores',
+      payload: { modeId: 'super-architect-bros', alias: 'Cheater', score: 999999, comboMax: 1, durationSec: 2 },
+    });
+    expect(bad.statusCode).toBe(400);
+
+    const s1 = await app.inject({
+      method: 'POST',
+      url: '/api/arcade/scores',
+      payload: { modeId: 'super-architect-bros', alias: 'Faisal', score: 2400, comboMax: 3, durationSec: 18, deviceLabel: 'PC' },
+    });
+    expect(s1.statusCode).toBe(200);
+    expect(s1.json().rank).toBe(1);
+
+    const s2 = await app.inject({
+      method: 'POST',
+      url: '/api/arcade/scores',
+      payload: { modeId: 'super-architect-bros', alias: 'Nexus', score: 3600, comboMax: 5, durationSec: 22, deviceLabel: 'Phone' },
+    });
+    expect(s2.statusCode).toBe(200);
+    expect(s2.json().rank).toBe(1);
+
+    const board = await app.inject({ method: 'GET', url: '/api/arcade/leaderboard?mode=super-architect-bros&limit=50' });
+    expect(board.statusCode).toBe(200);
+    const entries = board.json().entries;
+    expect(entries).toHaveLength(2);
+    expect(entries[0].alias).toBe('Nexus');
+    expect(entries[1].alias).toBe('Faisal');
+  });
 });
