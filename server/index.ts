@@ -166,6 +166,7 @@ export async function createGameServer(opts: ServerOptions = {}): Promise<{
       settings: db.getSettings(),
       duePagerCount,
       stationMasteryPct: Math.round((clearedOrMastered / TOTAL_MISSIONS) * 100),
+      practicalCompletions: db.getPracticalCompletions(),
     };
   });
 
@@ -234,7 +235,12 @@ export async function createGameServer(opts: ServerOptions = {}): Promise<{
 
   app.get('/api/arcade/leaderboard', async (req) => {
     const q = req.query as { mode?: string; limit?: string };
-    const validModes: ArcadeModeId[] = ['super-architect-bros', 'sandbox-bros', 'latency-rush', 'cut-prompt-td'];
+    const validModes: ArcadeModeId[] = [
+      'it-specialist-sim',
+      'network-cyber-sim',
+      'sysadmin-odyssey-sim',
+      'phishing-rag-lab',
+    ];
     const mode = q.mode && validModes.includes(q.mode as ArcadeModeId) ? (q.mode as ArcadeModeId) : undefined;
     const limit = Math.max(1, Math.min(50, Number(q.limit ?? 50) || 50));
     const entries = db.getHallOfFame(mode, limit);
@@ -243,7 +249,7 @@ export async function createGameServer(opts: ServerOptions = {}): Promise<{
 
   app.post('/api/arcade/scores', async (req, reply) => {
     const schema = z.object({
-      modeId: z.enum(['super-architect-bros', 'sandbox-bros', 'latency-rush', 'cut-prompt-td']),
+      modeId: z.enum(['it-specialist-sim', 'network-cyber-sim', 'sysadmin-odyssey-sim', 'phishing-rag-lab']),
       alias: z.string().min(1).max(32),
       score: z.number().int().min(0),
       comboMax: z.number().int().min(1).max(999).default(1),
@@ -256,6 +262,31 @@ export async function createGameServer(opts: ServerOptions = {}): Promise<{
     const check = isPlausibleArcadeScore(parsed.data.modeId, parsed.data.score, parsed.data.durationSec);
     if (!check.ok) return reply.code(400).send({ error: check.reason ?? 'Score failed plausibility check.' });
     const saved = db.recordArcadeScore(parsed.data);
+    return { ok: true, ...saved };
+  });
+
+  app.post('/api/practical/complete', async (req, reply) => {
+    const schema = z.object({
+      taskId: z.string().min(2).max(64),
+      modeId: z.enum(['it-specialist-sim', 'network-cyber-sim', 'sysadmin-odyssey-sim', 'phishing-rag-lab']),
+      xpEarned: z.number().int().min(50).max(1000),
+      tokensEarned: z.number().int().min(20).max(500),
+      rewardBadge: z.string().min(1).max(80),
+    });
+    const parsed = schema.safeParse(req.body);
+    if (!parsed.success) return reply.code(400).send({ error: 'Invalid practical completion payload.' });
+    const saved = db.recordPracticalCompletion(parsed.data);
+    if (saved.newlyCompleted) {
+      db.logEvent({
+        eventType: 'MISSION_PASS',
+        competency: `practical:${parsed.data.taskId}`,
+        payload: {
+          modeId: parsed.data.modeId,
+          xpEarned: parsed.data.xpEarned,
+          tokensEarned: parsed.data.tokensEarned,
+        },
+      });
+    }
     return { ok: true, ...saved };
   });
 

@@ -18,6 +18,8 @@ Play on **Windows, macOS, and Linux** — and on **Android, iOS, and iPadOS** ph
   - **60-Second Concept Primers** on all 19 missions featuring an everyday analogy, 3 key takeaways, control guidance, and a **Real-World Takeaway** card upon clearing.
   - **46-Term Plain-English Glossary** accessible via tappable inline chips inside missions and a searchable **Learning Library** (`Glossary` tab + `180` curated open-source resources).
   - **Mobile-First Flow (`<640px`):** Dedicated `1. Learn Concept | 2. Practice Lab` pill switcher with `≥44px` touch targets and zero horizontal overflow.
+  - **4 Practical Simulators (Zero MCQs):** Hands-on **IT Specialist & Hardware Rack Sim**, **Network & Cyber Security Sim** (live UFW/VLAN/TLS topology + CLI), **SysAdmin Odyssey: AI Desk** (FastAPI async, SQL tenant leak/index, 20 ms Voice YAML), and **Phishing Forensics & Hybrid RAG Lab** (raw SPF/DKIM/DMARC headers + live 4-probe suite), each with an animated 2D visual scene, hover-to-explain CLI command chips, and step-by-step Instruction Guide.
+  - **4-Act Interactive Cyber Citadel:** Real break-then-fix workbenches (leaked key rotation, packet capture & TLS 1.3, live SQLi/XSS exploit-then-patch sandbox, MCP schema hash-pinning).
   - **Guided Hints & Study Coach:** 3-tier Socratic hint ladder (`Gentle Nudge`, `Direction`, `Near-Solution`), automatic coaching nudge after 2 failed tries, one-tap starter prompts, and optional BYOK tutor hook.
 - **2.5D Orbital Station Hub:** Interactive 6-bay blueprint map powered by **PixiJS v8** with an animated **SVG Orbital Blueprint** fallback, live mastery telemetry, and optical conduits.
 - **Learning Science Systems:**

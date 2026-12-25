@@ -2,6 +2,7 @@ import { create } from 'zustand';
 import { api } from '@client/lib/api';
 import { audioEngine } from '@client/audio/audioEngine';
 import { getWorldMeta } from '@shared/missions';
+import { computeArchitectStats } from '@shared/rpgData';
 import type {
   ArcadeModeId,
   ArcadeScoreRecord,
@@ -10,12 +11,14 @@ import type {
   HealthResponse,
   MissionId,
   MissionProgress,
+  PracticalCompletionRecord,
   UnlockedModule,
   VerifierResult,
   WorldId,
 } from '@shared/types';
 
 export type ActiveView =
+  | 'play'
   | 'hub'
   | 'arcade'
   | 'cyber'
@@ -75,6 +78,7 @@ interface GameStore {
   showWelcomeGuide: boolean;
   activeArcadeMode: ArcadeModeId | null;
   leaderboard: ArcadeScoreRecord[];
+  practicalCompletions: PracticalCompletionRecord[];
   libraryTab: 'glossary' | 'resources';
   failedAttempts: Record<string, number>;
   equippedArtifactIds: string[];
@@ -100,6 +104,19 @@ interface GameStore {
     comboMax: number;
     durationSec: number;
   }) => Promise<{ ok: boolean; rank?: number; error?: string }>;
+  completePracticalMission: (payload: {
+    taskId: string;
+    modeId: ArcadeModeId;
+    xpEarned: number;
+    tokensEarned: number;
+    rewardBadge: string;
+  }) => Promise<{
+    ok: boolean;
+    newlyCompleted: boolean;
+    leveledUp: boolean;
+    prevLevel: number;
+    newLevel: number;
+  }>;
   setWelcomeGuide: (open: boolean) => void;
   dismissWelcomeGuide: (openFirstMission?: boolean) => Promise<void>;
   setLibraryTab: (tab: 'glossary' | 'resources') => void;
@@ -147,6 +164,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
   showWelcomeGuide: false,
   activeArcadeMode: null,
   leaderboard: [],
+  practicalCompletions: [],
   libraryTab: 'glossary',
   failedAttempts: {},
   equippedArtifactIds: [],
@@ -172,6 +190,7 @@ export const useGameStore = create<GameStore>((set, get) => ({
           settings: st.settings,
           duePagerCount: st.duePagerCount,
           stationMasteryPct: st.stationMasteryPct,
+          practicalCompletions: st.practicalCompletions ?? [],
           fsrsCards: fsrs.cards,
           showWelcomeGuide: !st.settings.onboardingDismissed,
           initialized: true,
@@ -306,16 +325,50 @@ export const useGameStore = create<GameStore>((set, get) => ({
     }
   },
 
+  completePracticalMission: async (payload) => {
+    const before = computeArchitectStats(get().progress, get().unlockedModules.length, get().practicalCompletions);
+    try {
+      const res = await api.completePracticalMission(payload);
+      set({ practicalCompletions: res.completions });
+      const after = computeArchitectStats(get().progress, get().unlockedModules.length, res.completions);
+      const leveledUp = after.level > before.level;
+      audioEngine.play(leveledUp ? 'boss_clear' : 'victory');
+      if (res.newlyCompleted) {
+        get().pushToast(
+          leveledUp
+            ? `LEVEL UP! LVL ${before.level} → LVL ${after.level} (+${payload.xpEarned} XP)`
+            : `Mission Complete! +${payload.xpEarned} XP · +${payload.tokensEarned} TKN`,
+          'pass',
+        );
+      }
+      return {
+        ok: true,
+        newlyCompleted: res.newlyCompleted,
+        leveledUp,
+        prevLevel: before.level,
+        newLevel: after.level,
+      };
+    } catch {
+      return {
+        ok: false,
+        newlyCompleted: false,
+        leveledUp: false,
+        prevLevel: before.level,
+        newLevel: before.level,
+      };
+    }
+  },
+
   setWelcomeGuide: (open) => {
     audioEngine.play('click');
     set({ showWelcomeGuide: open });
   },
 
-  dismissWelcomeGuide: async (openFirstMission = false) => {
+  dismissWelcomeGuide: async (startPlay = false) => {
     set({ showWelcomeGuide: false });
     await get().updateSettings({ onboardingDismissed: true });
-    if (openFirstMission) {
-      get().openMission('1.1');
+    if (startPlay) {
+      set({ activeView: 'play' });
     }
   },
 

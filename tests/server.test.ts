@@ -183,14 +183,14 @@ describe('Neural Forge LAN Server & SQLite DB', () => {
     const bad = await app.inject({
       method: 'POST',
       url: '/api/arcade/scores',
-      payload: { modeId: 'super-architect-bros', alias: 'Cheater', score: 999999, comboMax: 1, durationSec: 2 },
+      payload: { modeId: 'it-specialist-sim', alias: 'Cheater', score: 999999, comboMax: 1, durationSec: 2 },
     });
     expect(bad.statusCode).toBe(400);
 
     const s1 = await app.inject({
       method: 'POST',
       url: '/api/arcade/scores',
-      payload: { modeId: 'super-architect-bros', alias: 'Faisal', score: 2400, comboMax: 3, durationSec: 18, deviceLabel: 'PC' },
+      payload: { modeId: 'it-specialist-sim', alias: 'Faisal', score: 2400, comboMax: 3, durationSec: 18, deviceLabel: 'PC' },
     });
     expect(s1.statusCode).toBe(200);
     expect(s1.json().rank).toBe(1);
@@ -198,16 +198,55 @@ describe('Neural Forge LAN Server & SQLite DB', () => {
     const s2 = await app.inject({
       method: 'POST',
       url: '/api/arcade/scores',
-      payload: { modeId: 'super-architect-bros', alias: 'Nexus', score: 3600, comboMax: 5, durationSec: 22, deviceLabel: 'Phone' },
+      payload: { modeId: 'it-specialist-sim', alias: 'Nexus', score: 3600, comboMax: 5, durationSec: 22, deviceLabel: 'Phone' },
     });
     expect(s2.statusCode).toBe(200);
     expect(s2.json().rank).toBe(1);
 
-    const board = await app.inject({ method: 'GET', url: '/api/arcade/leaderboard?mode=super-architect-bros&limit=50' });
+    const board = await app.inject({ method: 'GET', url: '/api/arcade/leaderboard?mode=it-specialist-sim&limit=50' });
     expect(board.statusCode).toBe(200);
     const entries = board.json().entries;
     expect(entries).toHaveLength(2);
     expect(entries[0].alias).toBe('Nexus');
     expect(entries[1].alias).toBe('Faisal');
+  });
+
+  it('persists practical mission completions idempotently and exposes them in /api/state', async () => {
+    const first = await app.inject({
+      method: 'POST',
+      url: '/api/practical/complete',
+      payload: {
+        taskId: 'it-t1',
+        modeId: 'it-specialist-sim',
+        xpEarned: 450,
+        tokensEarned: 160,
+        rewardBadge: 'Patch Panel Pro',
+      },
+    });
+    expect(first.statusCode).toBe(200);
+    expect(first.json().newlyCompleted).toBe(true);
+    expect(first.json().completions).toHaveLength(1);
+
+    const dup = await app.inject({
+      method: 'POST',
+      url: '/api/practical/complete',
+      payload: {
+        taskId: 'it-t1',
+        modeId: 'it-specialist-sim',
+        xpEarned: 450,
+        tokensEarned: 160,
+        rewardBadge: 'Patch Panel Pro',
+      },
+    });
+    expect(dup.statusCode).toBe(200);
+    expect(dup.json().newlyCompleted).toBe(false);
+    expect(dup.json().completions).toHaveLength(1);
+
+    const stateRes = await app.inject({ method: 'GET', url: '/api/state' });
+    expect(stateRes.statusCode).toBe(200);
+    const comps = stateRes.json().practicalCompletions;
+    expect(comps).toHaveLength(1);
+    expect(comps[0].taskId).toBe('it-t1');
+    expect(comps[0].rewardBadge).toBe('Patch Panel Pro');
   });
 });

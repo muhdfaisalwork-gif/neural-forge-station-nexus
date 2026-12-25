@@ -212,11 +212,11 @@ test.describe('Neural Forge: Station Nexus — Full E2E Flow', () => {
     await expect(page.getByTestId('victory-scorecard')).toBeVisible();
   });
 
-  test('Dual-Mode Arcade Hub, 4 Cabinets, Hall of Fame, Cyber Citadel, Pocket Toolkit & Plug-First Lab', async ({ page }) => {
+  test('Practical Ops Simulators, Hands-On Cyber Citadel, Hall of Fame, Pocket Toolkit & Plug-First Lab', async ({ page }) => {
     await page.goto('/');
     await dismissWelcomeIfOpen(page);
 
-    // Zero horizontal overflow on Hub with new dual-mode strip & header icons
+    // Zero horizontal overflow on Hub
     const hubOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
     expect(hubOverflow).toBe(false);
 
@@ -236,46 +236,123 @@ test.describe('Neural Forge: Station Nexus — Full E2E Flow', () => {
     await page.getByTestId('plug-killswitch-btn').click();
     await expect(page.getByTestId('plug-first-complete')).toBeVisible();
 
-    // 4-Act Citadel of Cyber-Defense
+    // 4-Act Hands-On Cyber Citadel: Act 3 Live Break-Then-Fix + Act 4 MCP Hash Pin
     await page.getByRole('button', { name: /Back to World Map/i }).click();
     await page.getByTestId('open-cyber-citadel-btn').click();
     await expect(page.getByTestId('cyber-citadel-view')).toBeVisible();
+    await page.getByTestId('cyber-act-3').click();
+    await page.getByTestId('cyber-fire-sqli-btn').click();
+    await expect(page.getByTestId('cyber-sqli-status')).toContainText('BREACHED');
+    await page.getByTestId('cyber-fix-sql-cb').check();
+    await expect(page.getByTestId('cyber-sqli-status')).toContainText('BLOCKED');
+
     await page.getByTestId('cyber-act-4').click();
     await expect(page.getByRole('heading', { name: 'Act 4: OWASP Agentic Citadel' })).toBeVisible();
+    await page.getByTestId('cyber-pin-hash-btn').click();
 
-    // Arcade Hub -> launch Super Architect Bros -> check Learning Bar -> Finish & Save -> check Debrief
+    // Practical Ops / Arcade Hub -> IT Specialist Sim -> walkable office floor + complete Ticket 1 + Level-Up modal
     await page.getByRole('button', { name: /Back to Hub/i }).click();
     await page.getByTestId('open-arcade-hub-btn').click();
     await expect(page.getByTestId('arcade-hub-view')).toBeVisible();
-    await page.getByTestId('play-arcade-super-architect-bros').click();
-    await expect(page.getByTestId('arcade-super-architect-bros')).toBeVisible();
-    await expect(page.getByTestId('arcade-concept-ticker')).toBeVisible();
-    const legend = page.getByTestId('arcade-learning-legend');
-    if (!(await legend.isVisible().catch(() => false))) {
-      await page.getByRole('button', { name: /Legend/i }).click();
-    }
-    await expect(legend).toBeVisible();
-    await page.getByRole('button', { name: /Finish & Save/i }).click();
+    await page.getByTestId('play-arcade-it-specialist-sim').click();
+    await expect(page.getByTestId('arcade-it-specialist-sim')).toBeVisible();
+    await expect(page.getByTestId('office-floor-canvas')).toBeVisible();
+    await page.keyboard.down('d');
+    await page.waitForTimeout(150);
+    await page.keyboard.up('d');
+    await page.getByTestId('it-patch-cable-btn').click();
+    await page.getByTestId('cli-chip-ip-addr').click();
+    await page.getByTestId('it-autofill-nic-btn').click();
+    await page.getByTestId('cli-chip-ping-10-10-10-1').click();
+    await expect(page.getByTestId('it-sim-terminal')).toContainText('LOWER_UP');
+    await expect(page.getByTestId('mission-levelup-modal')).toBeVisible();
+    await expect(page.getByTestId('mission-levelup-modal')).toContainText('Mission Accomplished!');
+    await page.getByTestId('levelup-continue-btn').click();
+    await page.getByTestId('sim-finish-btn').click();
     await expect(page.getByTestId('arcade-learning-debrief')).toBeVisible();
     await page.getByTestId('arcade-alias-input').fill('E2EHero');
     await page.getByTestId('arcade-submit-score-btn').click();
-    await expect(page.getByTestId('arcade-learning-debrief')).toBeVisible();
     await page.getByRole('button', { name: /Back to Arcade Hub/i }).click();
     await expect(page.getByTestId('hall-of-fame-panel')).toContainText('E2EHero');
 
-    // Quick smoke render of remaining 3 cabinets
-    await page.getByTestId('play-arcade-sandbox-bros').click();
-    await expect(page.getByTestId('arcade-sandbox-bros')).toBeVisible();
+    // Smoke-verify remaining 3 practical simulators
+    await page.getByTestId('play-arcade-network-cyber-sim').click();
+    await expect(page.getByTestId('arcade-network-cyber-sim')).toBeVisible();
+    await page.getByTestId('cli-chip-ufw-deny-from-203-0-113-77').click();
     await page.getByRole('button', { name: /Back to Arcade Hub/i }).click();
 
-    await page.getByTestId('play-arcade-latency-rush').click();
-    await expect(page.getByTestId('arcade-latency-rush')).toBeVisible();
+    await page.getByTestId('play-arcade-sysadmin-odyssey-sim').click();
+    await expect(page.getByTestId('arcade-sysadmin-odyssey-sim')).toBeVisible();
     await page.getByRole('button', { name: /Back to Arcade Hub/i }).click();
 
-    await page.getByTestId('play-arcade-cut-prompt-td').click();
-    await expect(page.getByTestId('arcade-cut-prompt-td')).toBeVisible();
+    await page.getByTestId('play-arcade-phishing-rag-lab').click();
+    await expect(page.getByTestId('arcade-phishing-rag-lab')).toBeVisible();
+    await page.getByTestId('email-inspect-headers-btn').click();
+    await expect(page.getByTestId('email-raw-headers')).toContainText('SPF:');
 
-    const arcOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-    expect(arcOverflow).toBe(false);
+    const simOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(simOverflow).toBe(false);
+  });
+
+  test('Action-RPG Campaign: Collectibles, Live Guide, Rack Repair, Boss Shield-Break & Zero Overflow', async ({ page }) => {
+    const errors: string[] = [];
+    page.on('pageerror', (e) => errors.push(e.message));
+    page.on('console', (msg) => {
+      if (msg.type() === 'error') errors.push(msg.text());
+    });
+
+    await page.goto('/');
+    await dismissWelcomeIfOpen(page);
+    await expect(page.getByTestId('play-action-rpg-banner')).toBeVisible();
+    await page.getByTestId('play-action-rpg-btn').click();
+
+    await expect(page.getByTestId('action-rpg-canvas')).toBeVisible();
+    await expect(page.getByTestId('rpg-boss-bar')).toBeVisible();
+    await expect(page.getByTestId('rpg-pacing-toggle')).toContainText('Cozy Learn');
+
+    // Walk right to physically pick up Level 1's RJ45 Cat6 Cable on the arena floor
+    await page.keyboard.down('d');
+    await page.waitForTimeout(550);
+    await page.keyboard.up('d');
+    await page.keyboard.press('Space');
+
+    // Open Guide tab on tablet/mobile (< xl) so the panel is visible across all viewports
+    const guideTab = page.getByTestId('rpg-mobile-guide-tab');
+    if (await guideTab.isVisible().catch(() => false)) {
+      await guideTab.click();
+    }
+    await expect(page.getByTestId('rpg-learning-guide')).toBeVisible();
+    await expect(page.getByTestId('rpg-tool-belt')).toContainText('1/3');
+    await expect(page.getByTestId('rpg-knowledge-card')).toContainText('RJ45 Cat6 Cable');
+
+    // Physically install collected cable into RACK-A
+    await page.getByTestId('rpg-rack-btn').click();
+    await expect(page.getByTestId('rpg-learning-guide')).toContainText('2/5');
+
+    // Switch back to Arena tab if on tablet/mobile
+    const arenaTab = page.getByTestId('rpg-mobile-arena-tab');
+    if (await arenaTab.isVisible().catch(() => false)) {
+      await arenaTab.click();
+    }
+
+    // Raise PROMPT_SHIELD.SH
+    await page.keyboard.down('Shift');
+    await page.waitForTimeout(120);
+    await page.keyboard.up('Shift');
+
+    // Open practical Boss Shield-Break Modal (RACK-A repair carries RJ45 patch over!)
+    await page.getByTestId('rpg-hack-btn').click();
+    await expect(page.getByTestId('boss-hack-modal')).toBeVisible();
+    await page.getByTestId('boss-l1-autofill-btn').click();
+    await page.getByTestId('boss-l1-ipaddr-btn').click();
+    await page.getByTestId('boss-l1-ping-btn').click();
+    await expect(page.getByTestId('boss-shatter-btn')).toBeEnabled();
+    await page.getByTestId('boss-shatter-btn').click();
+    await expect(page.getByTestId('boss-hack-modal')).toBeHidden();
+    await expect(page.getByTestId('rpg-boss-bar')).toContainText('Memory Leak Glitch');
+
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
+    expect(overflow).toBe(false);
+    expect(errors).toEqual([]);
   });
 });

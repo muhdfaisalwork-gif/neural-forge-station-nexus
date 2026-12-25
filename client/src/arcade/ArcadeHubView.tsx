@@ -1,12 +1,21 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, Gamepad2, GraduationCap, Play, Shield, Trophy, Wrench } from 'lucide-react';
+import { ArrowLeft, Cpu, GraduationCap, Play, Shield, Trophy, Wrench } from 'lucide-react';
 import { ARCADE_CABINETS, type ArcadeGenre, type LearnedConceptItem } from '@shared/arcadeData';
+import type { ArchitectStats } from '@shared/rpgData';
 import type { ArcadeModeId, ArcadeScoreRecord, MissionId, PacingMode } from '@shared/types';
-import { SuperArchitectBros } from './SuperArchitectBros';
-import { SandboxBros } from './SandboxBros';
-import { LatencyRush } from './LatencyRush';
-import { CutPromptTD } from './CutPromptTD';
+import { ItSpecialistSim } from './ItSpecialistSim';
+import { NetworkCyberSim } from './NetworkCyberSim';
+import { SysAdminOdysseySim } from './SysAdminOdysseySim';
+import { PhishingRagLab } from './PhishingRagLab';
 import { ArcadeRunDebrief } from './ArcadeRunDebrief';
+
+export interface PracticalCompleteCallbackResult {
+  ok: boolean;
+  newlyCompleted: boolean;
+  leveledUp: boolean;
+  prevLevel: number;
+  newLevel: number;
+}
 
 interface ArcadeHubViewProps {
   activeMode: ArcadeModeId | null;
@@ -14,6 +23,7 @@ interface ArcadeHubViewProps {
   pacingMode: PacingMode;
   reducedMotion: boolean;
   leaderboard: ArcadeScoreRecord[];
+  stats: ArchitectStats;
   onSelectMode: (mode: ArcadeModeId | null) => void;
   onRefreshLeaderboard: (mode?: ArcadeModeId) => void;
   onSubmitScore: (payload: {
@@ -23,6 +33,13 @@ interface ArcadeHubViewProps {
     comboMax: number;
     durationSec: number;
   }) => Promise<{ ok: boolean; rank?: number; error?: string }>;
+  onCompletePractical: (payload: {
+    taskId: string;
+    modeId: ArcadeModeId;
+    xpEarned: number;
+    tokensEarned: number;
+    rewardBadge: string;
+  }) => Promise<PracticalCompleteCallbackResult>;
   onOpenMission: (missionId: MissionId) => void;
   onOpenCyber: () => void;
   onOpenPlugFirst: () => void;
@@ -30,11 +47,11 @@ interface ArcadeHubViewProps {
 }
 
 const GENRE_FILTERS: Array<{ id: 'all' | ArcadeGenre; label: string }> = [
-  { id: 'all', label: 'All Games (4)' },
-  { id: 'platformer', label: 'Platformer' },
-  { id: 'arena', label: 'Arena' },
-  { id: 'speedrunner', label: 'Speedrunner' },
-  { id: 'cyber', label: 'Cyber & Defense' },
+  { id: 'all', label: 'All Sims (4)' },
+  { id: 'it-hardware', label: 'IT & Hardware' },
+  { id: 'network-cyber', label: 'Network & Cyber' },
+  { id: 'sysadmin-ai', label: 'SysAdmin & AI' },
+  { id: 'phishing-rag', label: 'Phishing & RAG' },
 ];
 
 export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
@@ -43,9 +60,11 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
   pacingMode,
   reducedMotion,
   leaderboard,
+  stats,
   onSelectMode,
   onRefreshLeaderboard,
   onSubmitScore,
+  onCompletePractical,
   onOpenMission,
   onOpenCyber,
   onOpenPlugFirst,
@@ -67,7 +86,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
 
   useEffect(() => {
     onRefreshLeaderboard(activeMode ?? undefined);
-    // Fetch only when active cabinet mode changes (prevents refetch loops on parent re-render)
+    // Fetch only when active simulator mode changes (prevents refetch loops on parent re-render)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeMode]);
 
@@ -140,34 +159,46 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
           </div>
         </div>
 
-        {activeMode === 'super-architect-bros' && (
-          <SuperArchitectBros
+        {activeMode === 'it-specialist-sim' && (
+          <ItSpecialistSim
             pacingMode={pacingMode}
             reducedMotion={reducedMotion}
-            onOpenGlossary={onOpenToolkit}
+            stats={stats}
+            onOpenToolkit={onOpenToolkit}
+            onCompletePractical={onCompletePractical}
+            onNextFloor={() => onSelectMode('network-cyber-sim')}
             onFinishRun={handleFinish(activeMode)}
           />
         )}
-        {activeMode === 'sandbox-bros' && (
-          <SandboxBros
+        {activeMode === 'network-cyber-sim' && (
+          <NetworkCyberSim
             pacingMode={pacingMode}
             reducedMotion={reducedMotion}
-            onOpenGlossary={onOpenToolkit}
+            stats={stats}
+            onOpenToolkit={onOpenToolkit}
+            onCompletePractical={onCompletePractical}
+            onNextFloor={() => onSelectMode('sysadmin-odyssey-sim')}
             onFinishRun={handleFinish(activeMode)}
           />
         )}
-        {activeMode === 'latency-rush' && (
-          <LatencyRush
+        {activeMode === 'sysadmin-odyssey-sim' && (
+          <SysAdminOdysseySim
             pacingMode={pacingMode}
             reducedMotion={reducedMotion}
-            onOpenGlossary={onOpenToolkit}
+            stats={stats}
+            onOpenToolkit={onOpenToolkit}
+            onCompletePractical={onCompletePractical}
+            onNextFloor={() => onSelectMode('phishing-rag-lab')}
             onFinishRun={handleFinish(activeMode)}
           />
         )}
-        {activeMode === 'cut-prompt-td' && (
-          <CutPromptTD
+        {activeMode === 'phishing-rag-lab' && (
+          <PhishingRagLab
             pacingMode={pacingMode}
-            onOpenGlossary={onOpenToolkit}
+            reducedMotion={reducedMotion}
+            stats={stats}
+            onOpenToolkit={onOpenToolkit}
+            onCompletePractical={onCompletePractical}
             onFinishRun={handleFinish(activeMode)}
           />
         )}
@@ -177,7 +208,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
             <div>
               <div className="font-mono-tech text-[10px] font-bold uppercase text-[#F2A65A]">Submit to Top-50 Hall of Fame</div>
               <div className="text-sm font-bold text-[#EAE4D7]">
-                Score: {pendingScore.score} · Combo ×{pendingScore.comboMax} · {pendingScore.durationSec}s
+                Score: {pendingScore.score} · Tickets/Combo ×{pendingScore.comboMax} · {pendingScore.durationSec}s
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -187,7 +218,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
                 maxLength={24}
                 value={alias}
                 onChange={(e) => setAlias(e.target.value)}
-                placeholder="Gamer Alias"
+                placeholder="Engineer Alias"
                 className="rounded-lg border border-[#2B3546] bg-[#08101C] px-3 py-2 text-xs text-[#EAE4D7] outline-none focus:border-[#F2A65A]"
               />
               <button
@@ -221,15 +252,23 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
       {/* Banner */}
       <div className="panel-card border-[#00E5FF]/40 bg-gradient-to-r from-[#0E192D] via-[#0A111D] to-[#132136] p-5">
         <div className="font-mono-tech text-[10px] font-bold uppercase tracking-widest text-[#3CC7B5]">
-          100% Free Offline LAN Arcade · Zero Downloads · Local Top-50 Hall of Fame
+          100% Free Offline LAN Practical Simulators · Zero MCQs · Step-by-Step Guided Labs
         </div>
         <h1 className="mt-1 text-2xl font-bold text-[#EAE4D7]">
-          AI Engineering &amp; Cyber Odyssey Arcade
+          Practical Ops &amp; Cyber Simulator Arcade
         </h1>
         <p className="mt-1 max-w-2xl text-xs leading-relaxed text-[#9AA3B2]">
-          Jump into fast 5–12 minute classic arcade runs (Mario, Snow Bros, Sonic &amp; Tower Defense). Every cabinet includes a <strong>Visual Legend</strong>, <strong>Live NEXUS-01 Field Notes</strong>, <strong>pause-to-explain Quizzes</strong>, and a post-run <strong>Learning Debrief</strong>.
+          Learn by solving <strong>real IT, Network, SysAdmin &amp; AI Security incidents</strong> with animated 2D visual feedback, clickable hover-to-explain CLI commands, real YAML/Python/SQL editors, raw email header forensics, and a 3-tier NEXUS-01 hint guide.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
+          <button
+            type="button"
+            data-testid="hub-play-floor1-btn"
+            onClick={() => onSelectMode('it-specialist-sim')}
+            className="touch-btn inline-flex items-center gap-1.5 rounded-lg bg-[#F2A65A] px-4 text-xs font-bold text-[#0A111D] hover:bg-[#f5b470]"
+          >
+            <Play size={14} /> Play Floor 1: Walkable Tech HQ RPG
+          </button>
           <button
             type="button"
             onClick={onOpenCyber}
@@ -247,7 +286,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
         </div>
       </div>
 
-      {/* Genre Filters */}
+      {/* Category Filters */}
       <div className="flex flex-wrap gap-1.5">
         {GENRE_FILTERS.map((f) => (
           <button
@@ -265,7 +304,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
         ))}
       </div>
 
-      {/* Main grid: Cabinets (8 cols) + Hall of Fame (4 cols) */}
+      {/* Main grid: Simulators (8 cols) + Hall of Fame (4 cols) */}
       <div className="grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:col-span-8">
           {filtered.map((cab) => (
@@ -281,14 +320,14 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
                   <span className="text-[#9AA3B2]">{cab.durationLabel}</span>
                 </div>
                 <h2 className="flex items-center gap-2 text-base font-bold text-[#EAE4D7]">
-                  <Gamepad2 size={17} style={{ color: cab.accentColor }} />
+                  <Cpu size={17} style={{ color: cab.accentColor }} />
                   {cab.title}
                 </h2>
                 <div className="font-mono-tech text-[10px] text-[#3CC7B5]">{cab.inspiration}</div>
                 <p className="text-xs leading-relaxed text-[#9AA3B2]">{cab.tagline}</p>
                 <div className="space-y-1 pt-1">
                   <div className="inline-flex items-center gap-1 font-mono-tech text-[9.5px] font-bold uppercase tracking-wider text-[#F2A65A]">
-                    <GraduationCap size={11} /> You&apos;ll Learn:
+                    <GraduationCap size={11} /> Hands-On Skills You&apos;ll Practice:
                   </div>
                   <div className="flex flex-wrap gap-1">
                     {cab.learningObjectives.map((obj) => (
@@ -304,7 +343,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
               </div>
 
               <div className="flex items-center justify-between gap-2 pt-1">
-                <span className="truncate font-mono-tech text-[10px] text-[#6B7688]">Lab: {cab.linkedMissionId}</span>
+                <span className="truncate font-mono-tech text-[10px] text-[#6B7688]">Deep Lab: {cab.linkedMissionId}</span>
                 <button
                   type="button"
                   data-testid={`play-arcade-${cab.id}`}
@@ -312,7 +351,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
                   className="touch-btn inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-bold text-[#0A111D]"
                   style={{ backgroundColor: cab.accentColor }}
                 >
-                  <Play size={13} /> Play Game
+                  <Play size={13} /> Open Lab
                 </button>
               </div>
             </div>
@@ -333,7 +372,7 @@ export const ArcadeHubView: React.FC<ArcadeHubViewProps> = ({
 
           {leaderboard.length === 0 ? (
             <div className="panel-inset p-4 text-xs text-[#9AA3B2]">
-              No high scores recorded yet! Play any cabinet and save your alias to claim <strong>#1</strong>.
+              No high scores recorded yet! Solve any practical simulator and save your alias to claim <strong>#1</strong>.
             </div>
           ) : (
             <div className="max-h-[320px] space-y-1.5 overflow-y-auto pr-1">

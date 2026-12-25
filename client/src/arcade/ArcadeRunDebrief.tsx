@@ -31,11 +31,11 @@ export const ArcadeRunDebrief: React.FC<ArcadeRunDebriefProps> = ({
           <GraduationCap size={17} className="text-[#3CC7B5]" />
           <div>
             <div className="font-mono-tech text-[10px] font-bold uppercase tracking-wider text-[#3CC7B5]">
-              What You Learned This Run · {cabinetTitle}
+              Real Practical Skills Practiced This Run · {cabinetTitle}
             </div>
             <div className="text-xs text-[#9AA3B2]">
-              {concepts.length} concept{concepts.length === 1 ? '' : 's'} encountered
-              {correctCount > 0 ? ` · ${correctCount} nailed` : ''}
+              {concepts.length} practical step{concepts.length === 1 ? '' : 's'} logged
+              {correctCount > 0 ? ` · ${correctCount} completed` : ''}
               {reviewCount > 0 ? ` · ${reviewCount} to review` : ''}
             </div>
           </div>

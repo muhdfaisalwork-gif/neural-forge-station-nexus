@@ -98,6 +98,11 @@ describe('RPG Data & Progression Integrity', () => {
     expect(progressed.tokens).toBeGreaterThan(base.tokens);
     expect(progressed.clearedCount).toBe(2);
     expect(progressed.completionPct).toBe(Math.round((2 / 19) * 100));
+
+    const withPractical = computeArchitectStats({}, 0, [{ xpEarned: 950, tokensEarned: 300 }]);
+    expect(withPractical.xp).toBeGreaterThan(base.xp);
+    expect(withPractical.tokens).toBeGreaterThan(base.tokens);
+    expect(withPractical.level).toBeGreaterThan(base.level);
   });
 });
 

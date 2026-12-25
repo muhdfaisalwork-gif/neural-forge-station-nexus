@@ -136,6 +136,7 @@ export function rankForScore(score: number, passed: boolean): 'S' | 'A' | 'B' | 
 export function computeArchitectStats(
   progress: Record<string, MissionProgress | undefined>,
   unlockedCount = 0,
+  practicalCompletions: { xpEarned: number; tokensEarned: number }[] = [],
 ): ArchitectStats {
   const totalMissions = MISSION_LIST.length;
   let clearedCount = 0;
@@ -143,6 +144,11 @@ export function computeArchitectStats(
   let xp = 1200; // Base Architect XP so Level 1 feels alive
   let tokens = 300;
   let failedAttemptsTotal = 0;
+
+  for (const pc of practicalCompletions) {
+    xp += Math.max(0, pc.xpEarned);
+    tokens += Math.max(0, pc.tokensEarned);
+  }
 
   for (const m of MISSION_LIST) {
     const p = progress[m.id];

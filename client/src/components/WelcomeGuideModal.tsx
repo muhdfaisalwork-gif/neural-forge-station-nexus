@@ -13,15 +13,15 @@ export const WelcomeGuideModal: React.FC = () => {
       num: '1',
       icon: BookOpen,
       color: '#F2A65A',
-      title: 'Learn in 60 Seconds First',
-      desc: 'Every mission opens with a plain-English analogy, 3 simple takeaways, and tappable glossary words — no prior degree needed.',
+      title: 'Play as Faisal + NEXUS-01 Across 5 Boss Levels',
+      desc: 'Move, shoot Neural Pulses, parry attacks with PROMPT_SHIELD.SH, collect XP orbs, and upgrade your gear in real 60 FPS combat.',
     },
     {
       num: '2',
       icon: SlidersHorizontal,
       color: '#3CC7B5',
-      title: 'Experiment Safely & See Why',
-      desc: 'Drag sliders, toggle switches, or test real SQL & JS sandboxes. Nothing can break your PC, and Guided Hints nudge you step by step.',
+      title: 'Break Boss Shields With Real Practicals',
+      desc: 'When a Boss raises its shield, hack the terminal with real RJ45 patching, UFW rules, FastAPI async fixes, phishing headers, and MCP locks — zero MCQs.',
     },
     {
       num: '3',
@@ -99,7 +99,7 @@ export const WelcomeGuideModal: React.FC = () => {
             onClick={() => void dismissWelcomeGuide(true)}
             className="touch-btn inline-flex flex-1 items-center justify-center gap-2 rounded-lg bg-[#F2A65A] px-4 py-3 text-sm font-bold text-[#10141B] transition hover:bg-[#f5b470]"
           >
-            Start First Mission (1.1) <ArrowRight size={16} />
+            Play Level 1: Action RPG <ArrowRight size={16} />
           </button>
           <button
             type="button"

@@ -20,6 +20,7 @@ import {
   Gamepad2,
   Wrench,
   Calculator,
+  Swords,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MISSION_LIST, WORLDS, getWorldMeta, getWorldMissions } from '@shared/missions';
@@ -30,6 +31,7 @@ import { useGameStore } from '@client/store/gameStore';
 import { audioEngine } from '@client/audio/audioEngine';
 import { WorldMapCanvas } from '@client/game/WorldMapCanvas';
 import { ZoneExplorerCanvas } from '@client/game/ZoneExplorerCanvas';
+import { ActionRpgArena } from '@client/game/ActionRpgArena';
 import { ArchitectPortrait } from '@client/game/characterRig';
 import { LoadoutScreen } from '@client/components/rpg/LoadoutScreen';
 import { SkillTreeScreen } from '@client/components/rpg/SkillTreeScreen';
@@ -56,6 +58,7 @@ export const App: React.FC = () => {
   const activeView = useGameStore((s) => s.activeView);
   const activeWorldId = useGameStore((s) => s.activeWorldId);
   const progress = useGameStore((s) => s.progress);
+  const practicalCompletions = useGameStore((s) => s.practicalCompletions);
   const unlockedModules = useGameStore((s) => s.unlockedModules);
   const equippedArtifactIds = useGameStore((s) => s.equippedArtifactIds);
   const settings = useGameStore((s) => s.settings);
@@ -77,6 +80,7 @@ export const App: React.FC = () => {
   const openArcade = useGameStore((s) => s.openArcade);
   const refreshLeaderboard = useGameStore((s) => s.refreshLeaderboard);
   const submitArcadeScore = useGameStore((s) => s.submitArcadeScore);
+  const completePracticalMission = useGameStore((s) => s.completePracticalMission);
   const setWelcomeGuide = useGameStore((s) => s.setWelcomeGuide);
   const updateSettings = useGameStore((s) => s.updateSettings);
 
@@ -138,15 +142,17 @@ export const App: React.FC = () => {
   const recGuide = LEARNING_CONTENT[nextRecommended.id];
   const recWorld = getWorldMeta(nextRecommended.worldId);
   const stats = useMemo(
-    () => computeArchitectStats(progress, unlockedModules.length),
-    [progress, unlockedModules.length],
+    () => computeArchitectStats(progress, unlockedModules.length, practicalCompletions),
+    [progress, unlockedModules.length, practicalCompletions],
   );
+  const xpPct = Math.min(100, Math.round((stats.xpIntoLevel / Math.max(1, stats.xpForNextLevel)) * 100));
   const careerTier = useMemo(() => computeCareerTier(stats.xp), [stats.xp]);
 
   const navItems = [
+    { id: 'play' as const, label: 'Play', testId: 'nav-play', icon: Swords, title: 'Play 5-Level Action-RPG Campaign as Faisal + NEXUS-01' },
     { id: 'hub' as const, label: 'Map', testId: 'nav-hub', icon: Compass, title: 'World Map & Campaign Missions (1–6)' },
-    { id: 'arcade' as const, label: 'Arcade', testId: 'nav-arcade', icon: Gamepad2, title: '4 playable arcade games with live AI & cyber lessons' },
-    { id: 'cyber' as const, label: 'Cyber', testId: 'nav-cyber', icon: Shield, title: '4-Act Cybersecurity scenarios from Passkeys to OWASP' },
+    { id: 'arcade' as const, label: 'Arcade', testId: 'nav-arcade', icon: Gamepad2, title: '4 hands-on IT, Network, SysAdmin & Phishing simulators' },
+    { id: 'cyber' as const, label: 'Cyber', testId: 'nav-cyber', icon: Shield, title: '4-Act hands-on security workbenches (no MCQs)' },
     { id: 'loadout' as const, label: 'Gear', testId: 'nav-loadout', icon: ShieldCheck, title: 'Inspect your Architect loadout & unlocked modules' },
     { id: 'ladder' as const, label: 'Skills', testId: 'nav-ladder', icon: Layers, title: 'Explore the 5-branch AI & Cyber Skill Tree' },
     { id: 'command-hub' as const, label: 'Hub', testId: 'nav-command-hub', icon: Radio, title: 'Talk with Frank AI at the Lahore Command Hub' },
@@ -154,12 +160,18 @@ export const App: React.FC = () => {
     { id: 'codex' as const, label: 'Library', testId: 'nav-codex', icon: BookOpen, title: 'Plain-English Glossary & 180+ curated resources' },
   ];
 
-  const mobileNavItems = [
-    { id: 'hub' as const, label: 'Map', testId: 'nav-hub', icon: Compass },
-    { id: 'arcade' as const, label: 'Arcade', testId: 'nav-arcade', icon: Gamepad2 },
-    { id: 'cyber' as const, label: 'Cyber', testId: 'nav-cyber', icon: Shield },
-    { id: 'pager' as const, label: 'Drills', testId: 'nav-pager', icon: BellRing, badge: duePagerCount },
-    { id: 'codex' as const, label: 'Library', testId: 'nav-codex', icon: BookOpen },
+  const mobileNavItems: Array<{
+    id: 'play' | 'hub' | 'arcade' | 'cyber' | 'codex';
+    label: string;
+    testId: string;
+    icon: typeof Compass;
+    badge?: number;
+  }> = [
+    { id: 'play', label: 'Play', testId: 'nav-play', icon: Swords },
+    { id: 'hub', label: 'Map', testId: 'nav-hub', icon: Compass },
+    { id: 'arcade', label: 'Arcade', testId: 'nav-arcade', icon: Gamepad2 },
+    { id: 'cyber', label: 'Cyber', testId: 'nav-cyber', icon: Shield },
+    { id: 'codex', label: 'Library', testId: 'nav-codex', icon: BookOpen },
   ];
 
   return (
@@ -180,6 +192,15 @@ export const App: React.FC = () => {
               <div className="whitespace-nowrap font-mono-tech text-[9.5px] uppercase tracking-wider text-[#00E5FF] sm:text-[10px]">
                 LVL {stats.level} · {completedCount}/{MISSION_LIST.length}
                 <span className="hidden 2xl:inline"> · {stats.tokens} TKN</span>
+              </div>
+              <div
+                className="mt-0.5 hidden h-1 w-20 overflow-hidden rounded-full bg-[#0B0E14] sm:block"
+                title={`XP: ${stats.xpIntoLevel}/${stats.xpForNextLevel} (${stats.xp} total)`}
+              >
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-[#00E5FF] to-[#F2A65A] transition-all duration-300"
+                  style={{ width: `${xpPct}%` }}
+                />
               </div>
             </div>
           </button>
@@ -294,8 +315,49 @@ export const App: React.FC = () => {
           <div className="panel-card p-8 text-center font-mono-tech text-sm text-[#9AA3B2]">
             Connecting to local host server…
           </div>
+        ) : activeView === 'play' ? (
+          <ActionRpgArena
+            stats={stats}
+            practicalCompletions={practicalCompletions}
+            reducedMotion={settings.reducedMotion}
+            onCompletePractical={completePracticalMission}
+            onBack={() => setView('hub')}
+            onOpenLoadout={() => setView('loadout')}
+            onOpenSkillTree={() => setView('ladder')}
+          />
         ) : activeView === 'hub' ? (
           <div className="space-y-5">
+            {/* Bold Playable Action-RPG Hero Banner */}
+            <div
+              data-testid="play-action-rpg-banner"
+              className="panel-card flex flex-col justify-between gap-4 border-[#00E5FF]/55 bg-gradient-to-r from-[#0A1426] via-[#0F1F3A] to-[#1A1328] p-4 shadow-xl sm:flex-row sm:items-center sm:p-5"
+            >
+              <div className="flex items-center gap-3.5">
+                <ArchitectPortrait size={64} mood="happy" className="hidden shrink-0 sm:block" />
+                <div className="space-y-1">
+                  <div className="flex flex-wrap items-center gap-1.5 font-mono-tech text-[10px] font-bold uppercase tracking-wider">
+                    <span className="rounded bg-[#00E5FF]/20 px-2 py-0.5 text-[#00E5FF]">NEW · 60 FPS ACTION-RPG</span>
+                    <span className="rounded bg-[#E85D4A]/20 px-2 py-0.5 text-[#FCA5A5]">5 REAL BOSSES</span>
+                    <span className="rounded bg-[#3CC7B5]/20 px-2 py-0.5 text-[#3CC7B5]">ZERO MCQs</span>
+                  </div>
+                  <h2 className="text-lg font-bold tracking-tight text-[#EAE4D7] sm:text-xl">
+                    Play as Faisal + NEXUS-01 — Fight Villains &amp; Level Up!
+                  </h2>
+                  <p className="max-w-xl text-xs text-[#CBD5E1]">
+                    Move (<code className="text-[#00E5FF]">WASD</code>), shoot Neural Pulses (<code className="text-[#00E5FF]">Space</code>), parry with <code className="text-[#F2A65A]">PROMPT_SHIELD.SH</code> (<code className="text-[#F2A65A]">Shift</code>), collect XP orbs, and shatter Boss Shields with real hands-on IT &amp; Cyber fixes.
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                data-testid="play-action-rpg-btn"
+                onClick={() => setView('play')}
+                className="touch-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#00E5FF] to-[#3CC7B5] px-5 py-3.5 text-sm font-bold text-[#06101C] shadow-lg shadow-[#00E5FF]/25 transition hover:brightness-110"
+              >
+                <Swords size={18} />
+                PLAY ACTION-RPG (LEVEL 1–5)
+              </button>
+            </div>
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
                 <div className="font-mono-tech text-xs uppercase tracking-wider text-[#3CC7B5]">
@@ -328,6 +390,63 @@ export const App: React.FC = () => {
               </div>
             </div>
 
+            {/* Playable Hero Bar above the fold */}
+            <div
+              data-testid="start-here-card"
+              className="panel-card flex flex-col justify-between gap-3 border-[#F2A65A]/45 bg-gradient-to-r from-[#171D27] to-[#1A222E] p-3.5 sm:flex-row sm:items-center sm:px-5 sm:py-4"
+            >
+              <div className="space-y-1">
+                <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
+                  <span className="rounded bg-[#F2A65A]/20 px-2 py-0.5 font-bold uppercase text-[#F2A65A]">
+                    {completedCount === 0 ? 'Start Here' : 'Continue Next'}
+                  </span>
+                  <span style={{ color: recWorld.color }}>
+                    {recWorld.code} · Mission {nextRecommended.id}
+                  </span>
+                  <span className="rounded border border-[#2B3546] bg-[#0B0E14] px-2 py-0.5 text-[#9AA3B2]">
+                    {recGuide.difficulty}
+                  </span>
+                  <span className="inline-flex items-center gap-1 text-[#9AA3B2]">
+                    <Clock size={12} /> {recGuide.estimatedMinutes}
+                  </span>
+                </div>
+                <h2 className="text-base font-bold text-[#EAE4D7] sm:text-lg">{nextRecommended.title}</h2>
+                <p className="max-w-2xl text-xs leading-relaxed text-[#9AA3B2]">
+                  {nextRecommended.subtitle}
+                </p>
+              </div>
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                <button
+                  type="button"
+                  data-testid="hero-play-hq-btn"
+                  onClick={() => openArcade('it-specialist-sim')}
+                  className="touch-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-lg border border-[#00E5FF]/55 bg-[#00E5FF]/15 px-4 py-2.5 text-xs font-bold text-[#00E5FF] transition hover:bg-[#00E5FF]/25 sm:text-sm"
+                >
+                  <Gamepad2 size={16} />
+                  Play Walkable Tech HQ (4 Floors)
+                </button>
+                <button
+                  type="button"
+                  data-testid="start-next-mission-btn"
+                  onClick={() => openMission(nextRecommended.id)}
+                  className="touch-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#F2A65A] px-5 py-2.5 text-xs font-bold text-[#10141B] transition hover:bg-[#f5b470] sm:text-sm"
+                >
+                  <Play size={16} />
+                  {completedCount === 0 ? 'Start Mission 1.1' : `Play Mission ${nextRecommended.id}`}
+                </button>
+              </div>
+            </div>
+
+            <WorldMapCanvas
+              progress={progress}
+              recommendedWorldId={nextRecommended.worldId}
+              reducedMotion={settings.reducedMotion}
+              onEnterWorld={openWorld}
+              onOpenCommandHub={() => setView('command-hub')}
+              onOpenLoadout={() => setView('loadout')}
+              onOpenSkillTree={() => setView('ladder')}
+            />
+
             {/* Dual-Mode Quick Strip: Arcade / Cyber Citadel / Plug-First Hardware Lab */}
             <div className="space-y-2">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -348,8 +467,8 @@ export const App: React.FC = () => {
                   <div className="flex items-center gap-2.5">
                     <Gamepad2 size={18} className="shrink-0 text-[#F2A65A]" />
                     <div>
-                      <div className="text-xs font-bold text-[#EAE4D7]">Arcade Mode (4 Cabinets)</div>
-                      <div className="text-[10.5px] text-[#9AA3B2]">Learn AI &amp; cyber live via Mario, Snow Bros, Sonic &amp; RAG TD</div>
+                      <div className="text-xs font-bold text-[#EAE4D7]">Practical Sim Arcade (4 Labs)</div>
+                      <div className="text-[10.5px] text-[#9AA3B2]">Walkable Tech HQ RPG: IT, Network, SysAdmin &amp; Phishing</div>
                     </div>
                   </div>
                   <span className="shrink-0 font-mono-tech text-[10px] font-bold text-[#F2A65A]">PLAY →</span>
@@ -364,7 +483,7 @@ export const App: React.FC = () => {
                     <Shield size={18} className="shrink-0 text-[#E85D4A]" />
                     <div>
                       <div className="text-xs font-bold text-[#EAE4D7]">4-Act Cyber Citadel</div>
-                      <div className="text-[10.5px] text-[#9AA3B2]">Step-by-step security: Passkeys → Phishing → SQLi → OWASP</div>
+                      <div className="text-[10.5px] text-[#9AA3B2]">Break-then-fix labs: Secrets → TLS → SQLi/XSS → MCP Pinning</div>
                     </div>
                   </div>
                   <span className="shrink-0 font-mono-tech text-[10px] font-bold text-[#FCA5A5]">ENTER →</span>
@@ -386,52 +505,6 @@ export const App: React.FC = () => {
                 </button>
               </div>
             </div>
-
-            {/* Prominent Start Here / Continue card */}
-            <div
-              data-testid="start-here-card"
-              className="panel-card flex flex-col justify-between gap-4 border-[#F2A65A]/45 bg-gradient-to-r from-[#171D27] to-[#1A222E] p-4 sm:flex-row sm:items-center sm:p-5"
-            >
-              <div className="space-y-1">
-                <div className="flex flex-wrap items-center gap-2 font-mono-tech text-[11px]">
-                  <span className="rounded bg-[#F2A65A]/20 px-2 py-0.5 font-bold uppercase text-[#F2A65A]">
-                    {completedCount === 0 ? 'Start Here' : 'Continue Next'}
-                  </span>
-                  <span style={{ color: recWorld.color }}>
-                    {recWorld.code} · Mission {nextRecommended.id}
-                  </span>
-                  <span className="rounded border border-[#2B3546] bg-[#0B0E14] px-2 py-0.5 text-[#9AA3B2]">
-                    {recGuide.difficulty}
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[#9AA3B2]">
-                    <Clock size={12} /> {recGuide.estimatedMinutes}
-                  </span>
-                </div>
-                <h2 className="text-lg font-bold text-[#EAE4D7]">{nextRecommended.title}</h2>
-                <p className="max-w-2xl text-xs leading-relaxed text-[#9AA3B2]">
-                  {nextRecommended.subtitle}
-                </p>
-              </div>
-              <button
-                type="button"
-                data-testid="start-next-mission-btn"
-                onClick={() => openMission(nextRecommended.id)}
-                className="touch-btn inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#F2A65A] px-5 py-3 text-sm font-bold text-[#10141B] transition hover:bg-[#f5b470]"
-              >
-                <Play size={16} />
-                {completedCount === 0 ? 'Start Mission 1.1' : `Play Mission ${nextRecommended.id}`}
-              </button>
-            </div>
-
-            <WorldMapCanvas
-              progress={progress}
-              recommendedWorldId={nextRecommended.worldId}
-              reducedMotion={settings.reducedMotion}
-              onEnterWorld={openWorld}
-              onOpenCommandHub={() => setView('command-hub')}
-              onOpenLoadout={() => setView('loadout')}
-              onOpenSkillTree={() => setView('ladder')}
-            />
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               {WORLDS.map((w) => {
@@ -547,9 +620,11 @@ export const App: React.FC = () => {
             pacingMode={settings.pacingMode ?? 'cozy'}
             reducedMotion={settings.reducedMotion}
             leaderboard={leaderboard}
+            stats={stats}
             onSelectMode={(mode) => openArcade(mode)}
             onRefreshLeaderboard={(mode) => void refreshLeaderboard(mode)}
             onSubmitScore={submitArcadeScore}
+            onCompletePractical={completePracticalMission}
             onOpenMission={openMission}
             onOpenCyber={() => setView('cyber')}
             onOpenPlugFirst={() => setView('plug-first')}
@@ -564,7 +639,7 @@ export const App: React.FC = () => {
         ) : activeView === 'plug-first' ? (
           <PlugFirstHardwareLab
             onBack={() => setView('hub')}
-            onStartArcade={() => openArcade('super-architect-bros')}
+            onStartArcade={() => openArcade('it-specialist-sim')}
             onOpenMission={openMission}
           />
         ) : activeView === 'mission' ? (

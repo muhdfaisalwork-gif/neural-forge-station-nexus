@@ -128,7 +128,7 @@ export const PlugFirstHardwareLab: React.FC<PlugFirstHardwareLabProps> = ({
             </div>
             <div className="flex flex-wrap gap-2">
               <button type="button" onClick={onStartArcade} className="touch-btn inline-flex items-center gap-1.5 rounded-lg bg-[#F2A65A] px-4 py-2 text-xs font-bold text-[#0A111D]">
-                <Gamepad2 size={14} /> Play Super Architect Bros
+                <Gamepad2 size={14} /> Open IT Specialist Sim
               </button>
               <button type="button" onClick={() => onOpenMission('1.1')} className="touch-btn inline-flex items-center gap-1.5 rounded-lg bg-[#3CC7B5] px-4 py-2 text-xs font-bold text-[#0A111D]">
                 <Play size={14} /> Start Mission 1.1

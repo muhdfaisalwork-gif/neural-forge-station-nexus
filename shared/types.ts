@@ -117,10 +117,10 @@ export interface FsrsCardState {
 export type PacingMode = 'cozy' | 'arcade' | 'hardcore';
 export type TextScale = 100 | 125 | 150;
 export type ArcadeModeId =
-  | 'super-architect-bros'
-  | 'sandbox-bros'
-  | 'latency-rush'
-  | 'cut-prompt-td';
+  | 'it-specialist-sim'
+  | 'network-cyber-sim'
+  | 'sysadmin-odyssey-sim'
+  | 'phishing-rag-lab';
 
 export interface ArcadeScoreRecord {
   id: number;
@@ -137,6 +137,15 @@ export interface ArcadeScoreRecord {
 export interface HallOfFameResponse {
   entries: ArcadeScoreRecord[];
   total: number;
+}
+
+export interface PracticalCompletionRecord {
+  taskId: string;
+  modeId: ArcadeModeId;
+  xpEarned: number;
+  tokensEarned: number;
+  rewardBadge: string;
+  completedAt: string;
 }
 
 export interface GameSettings {
@@ -206,6 +215,7 @@ export interface GameStateResponse {
   settings: GameSettings;
   duePagerCount: number;
   stationMasteryPct: number;
+  practicalCompletions?: PracticalCompletionRecord[];
 }
 
 export interface ResourceEntry {

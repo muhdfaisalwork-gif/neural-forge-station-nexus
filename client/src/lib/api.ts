@@ -11,6 +11,7 @@ import type {
   MissionProgress,
   PacingMode,
   ParetoRunRecord,
+  PracticalCompletionRecord,
 } from '@shared/types';
 
 async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
@@ -105,4 +106,18 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(payload),
     }),
+  completePracticalMission: (payload: {
+    taskId: string;
+    modeId: ArcadeModeId;
+    xpEarned: number;
+    tokensEarned: number;
+    rewardBadge: string;
+  }) =>
+    requestJson<{ ok: boolean; newlyCompleted: boolean; completions: PracticalCompletionRecord[] }>(
+      '/api/practical/complete',
+      {
+        method: 'POST',
+        body: JSON.stringify(payload),
+      },
+    ),
 };

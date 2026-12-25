@@ -11,6 +11,7 @@ import type {
   MissionProgress,
   PacingMode,
   ParetoRunRecord,
+  PracticalCompletionRecord,
   UnlockedModule,
 } from '../shared/types.js';
 
@@ -235,6 +236,15 @@ export class GameDatabase {
         created_at TEXT NOT NULL
       );
       CREATE INDEX IF NOT EXISTS idx_hof_mode_score ON hall_of_fame(mode_id, score DESC);
+
+      CREATE TABLE IF NOT EXISTS practical_completions (
+        task_id TEXT PRIMARY KEY,
+        mode_id TEXT NOT NULL,
+        xp_earned INTEGER NOT NULL,
+        tokens_earned INTEGER NOT NULL,
+        reward_badge TEXT NOT NULL,
+        completed_at TEXT NOT NULL
+      );
     `);
 
     const now = new Date().toISOString();
@@ -697,6 +707,58 @@ export class GameDatabase {
       pacingMode: r.pacing_mode,
       deviceLabel: r.device_label,
       createdAt: r.created_at,
+    }));
+  }
+
+  public recordPracticalCompletion(entry: {
+    taskId: string;
+    modeId: ArcadeModeId;
+    xpEarned: number;
+    tokensEarned: number;
+    rewardBadge: string;
+  }): { newlyCompleted: boolean; completions: PracticalCompletionRecord[] } {
+    const existing = this.db
+      .prepare('SELECT task_id FROM practical_completions WHERE task_id = ?')
+      .get(entry.taskId);
+    if (!existing) {
+      this.db
+        .prepare(
+          `INSERT INTO practical_completions (task_id, mode_id, xp_earned, tokens_earned, reward_badge, completed_at)
+           VALUES (?, ?, ?, ?, ?, ?)`,
+        )
+        .run(
+          entry.taskId.slice(0, 64),
+          entry.modeId,
+          Math.max(50, Math.min(1000, Math.round(entry.xpEarned))),
+          Math.max(20, Math.min(500, Math.round(entry.tokensEarned))),
+          entry.rewardBadge.slice(0, 80),
+          new Date().toISOString(),
+        );
+    }
+    return {
+      newlyCompleted: !existing,
+      completions: this.getPracticalCompletions(),
+    };
+  }
+
+  public getPracticalCompletions(): PracticalCompletionRecord[] {
+    const rows = this.db
+      .prepare('SELECT * FROM practical_completions ORDER BY completed_at ASC')
+      .all() as {
+      task_id: string;
+      mode_id: ArcadeModeId;
+      xp_earned: number;
+      tokens_earned: number;
+      reward_badge: string;
+      completed_at: string;
+    }[];
+    return rows.map((r) => ({
+      taskId: r.task_id,
+      modeId: r.mode_id,
+      xpEarned: r.xp_earned,
+      tokensEarned: r.tokens_earned,
+      rewardBadge: r.reward_badge,
+      completedAt: r.completed_at,
     }));
   }
 
